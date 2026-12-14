@@ -917,14 +917,10 @@ class JanusHDL(Simulator):
             )
             raise SystemExit(1)
 
-        self.vu.set_compile_option(
-            name="janushdl.a_flags", value=["--coverage", "--coverage-db", f"{self.results_dir}/coverage_data.jcov"]
-        )
         self.vu.set_sim_option(name="janushdl.sim_flags", value=[], overwrite=False)
         self.vu.set_sim_option(name="disable_ieee_warnings", value=True)
 
         if self.enable_coverage:
-            jhdl_a_flags.append("--coverage")
             self.vu.set_sim_option(name="enable_coverage", value=True)
 
         self.vu.set_compile_option(name="janushdl.a_flags", value=jhdl_a_flags)

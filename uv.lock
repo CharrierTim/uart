@@ -2023,7 +2023,7 @@ dependencies = [
 [[package]]
 name = "vunit-janushdl"
 version = "0.1.0"
-source = { git = "https://github.com/CharrierTim/vunit-janushdl.git?rev=feature%2Fadd-janushdl-coverage#91a2a2fbafca8925c5d35f1436237d7803c9c773" }
+source = { git = "https://github.com/CharrierTim/vunit-janushdl.git?rev=feature%2Fadd-janushdl-coverage#6ab6c3b113abd7b33b4ab46915adaef18526313f" }
 dependencies = [
     { name = "vunit-hdl" },
 ]
