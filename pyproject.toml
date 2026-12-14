@@ -22,6 +22,7 @@ dependencies = [
     "ruff",
     "vsg",
     "vunit-hdl @ git+https://github.com/VUnit/vunit.git@master",
+    "vunit-janushdl @ git+https://github.com/CharrierTim/vunit-janushdl.git@feature/add-janushdl-coverage",
 ]
 license = "MIT"
 license-files = ["LICENSE"]
