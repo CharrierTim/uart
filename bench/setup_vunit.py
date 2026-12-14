@@ -372,6 +372,10 @@ class VUnitProject:
             LOGGER.error("Failed to write vhdl_ls configuration: %s", e)
             raise
 
+    def get_testbench_names(self) -> list[str]:
+        """Return the names of all discovered testbenches."""
+        return sorted(tb.name for tb in self.vu.get_libraries().get_test_benches())
+
 
 class Simulator(VUnitProject, ABC):
     """Abstract VUnit project backed by an HDL simulator."""
@@ -557,7 +561,8 @@ class NVC(Simulator):
         """
         output_path: Path = self._get_output_path()
         coverage_file: Path = output_path / "coverage_data"
-        coverage_dir: Path = output_path / "coverage_report_nvc"
+        testbench_names: str = "_".join(self.get_testbench_names())
+        coverage_dir: Path = output_path / f"coverage_report_{testbench_names}_{self.SIMULATOR_NAME}"
 
         # Merge coverage databases
         LOGGER.info("Merging coverage files into %s.ncdb...", coverage_file)
@@ -713,7 +718,8 @@ class GHDL(Simulator):
 
         output_path: Path = self._get_output_path()
         coverage_file: Path = output_path / "coverage_data"
-        coverage_dir: Path = output_path / "coverage_report_ghdl"
+        testbench_names: str = "_".join(self.get_testbench_names())
+        coverage_dir: Path = output_path / f"coverage_report_{testbench_names}_{self.SIMULATOR_NAME}"
         html_report: Path = coverage_dir / "index.html"
         coverage_dir.mkdir(parents=True, exist_ok=True)
 
@@ -843,7 +849,8 @@ class QuestaModelSim(Simulator):
 
         output_path: Path = self._get_output_path()
         coverage_file: Path = output_path / "coverage_data.ucdb"
-        coverage_dir: Path = output_path / "coverage_report_questa"
+        testbench_names: str = "_".join(self.get_testbench_names())
+        coverage_dir: Path = output_path / f"coverage_report_{testbench_names}_{self.SIMULATOR_NAME}"
 
         LOGGER.info("Merging coverage files into %s...", coverage_file)
         results.merge_coverage(file_name=str(coverage_file))
