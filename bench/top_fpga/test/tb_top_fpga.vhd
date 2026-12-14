@@ -235,10 +235,7 @@ begin
             -- Wait for the start bit
             wait until falling_edge(tb_pad_o_uart_tx);
             v_start_bit_time := now;
-
-            if (byte = 1) then
-                v_start_time := now;
-            end if;
+            v_start_time     := now;
 
             wait until rising_edge(tb_pad_o_uart_tx);
             proc_check_time_in_range(now - v_start_bit_time, C_UART_BIT_TIME, C_UART_BIT_TIME_ACCURACY);
@@ -267,6 +264,9 @@ begin
             wait until rising_edge(tb_pad_o_uart_tx);
             proc_check_time_in_range(now - v_start_bit_time, 2.0 * C_UART_BIT_TIME, 2.0 * C_UART_BIT_TIME_ACCURACY);
             v_start_bit_time := now;
+
+            -- Check the total time for the byte transmission (start bit + 8 data bits + stop bit)
+            proc_check_time_in_range(now - v_start_time, 9.0 * C_UART_BIT_TIME, 10.0 * C_UART_BIT_TIME_ACCURACY);
 
         end loop;
 
