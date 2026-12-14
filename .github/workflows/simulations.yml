@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        simulator: [ghdl, nvc]
+        simulator: [ghdl, nvc, jhdl]
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7

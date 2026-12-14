@@ -9,7 +9,7 @@ inputs:
     description: "The runner OS"
     required: true
   simulator:
-    description: "ghdl, nvc"
+    description: "ghdl, nvc, jhdl"
     required: true
 
 runs:
