@@ -115,82 +115,81 @@ architecture TOP_FPGA_ARCH of TOP_FPGA is
     -- =================================================================================================================
 
     -- General
-    constant C_CLK_FREQ_HZ           : positive := 50_000_000;
+    constant C_CLK_FREQ_HZ          : positive := 50_000_000;
 
     -- Resynchronization and clock domain crossing
-    constant C_RESYNC_WIDTH          : positive  := 8;
-    constant C_RESYNC_DEFAULT_VALUE  : std_logic := '0';
-    constant C_RESYNC_NB_STAGES      : positive  := 3;
+    constant C_RESYNC_WIDTH         : positive  := 8;
+    constant C_RESYNC_DEFAULT_VALUE : std_logic := '0';
+    constant C_RESYNC_NB_STAGES     : positive  := 3;
 
     -- Clock and reset manager
-    constant C_MAX_BAD_ADDRESS_COUNT : positive  := 20; -- After 20 bad address transactions, reset the device
-    constant C_RST_PULSE_CYCLES      : positive  := 3;
-    constant C_RST_POLARITY          : std_logic := '1';
-    constant C_ASYNC_RST_OUTPUT      : boolean   := false;
+    constant C_RST_PULSE_CYCLES     : positive  := 3;
+    constant C_RST_POLARITY         : std_logic := '1';
+    constant C_ASYNC_RST_OUTPUT     : boolean   := false;
 
     -- UART
-    constant C_BAUD_RATE_BPS         : positive := 115_200;
-    constant C_SAMPLING_RATE         : positive := 16;
+    constant C_BAUD_RATE_BPS        : positive := 115_200;
+    constant C_SAMPLING_RATE        : positive := 16;
 
     -- SPI
-    constant C_SPI_FREQ_HZ           : positive  := 1_000_000;
-    constant C_SPI_NB_DATA_BITS      : positive  := 8;
-    constant C_CLK_POLARITY          : std_logic := '0';
-    constant C_CLK_PHASE             : std_logic := '0';
+    constant C_SPI_FREQ_HZ          : positive  := 1_000_000;
+    constant C_SPI_NB_DATA_BITS     : positive  := 8;
+    constant C_CLK_POLARITY         : std_logic := '0';
+    constant C_CLK_PHASE            : std_logic := '0';
 
     -- VGA (current: 1024x768@60Hz)
-    constant C_H_PIXELS              : positive := 1024;
-    constant C_H_FRONT_PORCH         : positive := 24;
-    constant C_H_SYNC_PULSE          : positive := 136;
-    constant C_H_BACK_PORCH          : positive := 160;
+    constant C_H_PIXELS             : positive := 1024;
+    constant C_H_FRONT_PORCH        : positive := 24;
+    constant C_H_SYNC_PULSE         : positive := 136;
+    constant C_H_BACK_PORCH         : positive := 160;
 
-    constant C_V_PIXELS              : positive := 768;
-    constant C_V_FRONT_PORCH         : positive := 3;
-    constant C_V_SYNC_PULSE          : positive := 6;
-    constant C_V_BACK_PORCH          : positive := 29;
+    constant C_V_PIXELS             : positive := 768;
+    constant C_V_FRONT_PORCH        : positive := 3;
+    constant C_V_SYNC_PULSE         : positive := 6;
+    constant C_V_BACK_PORCH         : positive := 29;
 
     -- =================================================================================================================
     -- SIGNALS
     -- =================================================================================================================
 
     -- Internal reset and clock
-    signal internal_clk              : std_logic;
-    signal vga_clk                   : std_logic;
-    signal internal_clk_arst_p       : std_logic;
-    signal vga_clk_arst_p            : std_logic;
+    signal internal_clk             : std_logic;
+    signal vga_clk                  : std_logic;
+    signal internal_clk_arst_p      : std_logic;
+    signal vga_clk_arst_p           : std_logic;
 
     -- Resynchronization
-    signal async_inputs_slv          : std_logic_vector(C_RESYNC_WIDTH - 1 downto 0);
-    signal sync_inputs_slv           : std_logic_vector(C_RESYNC_WIDTH - 1 downto 0);
+    signal async_inputs_slv         : std_logic_vector(C_RESYNC_WIDTH - 1 downto 0);
+    signal sync_inputs_slv          : std_logic_vector(C_RESYNC_WIDTH - 1 downto 0);
 
     -- Reglock signals
-    signal axil_awready              : std_logic;
-    signal axil_awvalid              : std_logic;
-    signal axil_awaddr               : std_logic_vector(REGBLOCK_MIN_ADDR_WIDTH - 1 downto 0);
-    signal axil_awprot               : std_logic_vector(2 downto 0);
-    signal axil_wready               : std_logic;
-    signal axil_wvalid               : std_logic;
-    signal axil_wdata                : std_logic_vector(REGBLOCK_DATA_WIDTH - 1 downto 0);
-    signal axil_wstrb                : std_logic_vector(REGBLOCK_DATA_WIDTH / 8 - 1 downto 0);
-    signal axil_bready               : std_logic;
-    signal axil_bvalid               : std_logic;
-    signal axil_bresp                : std_logic_vector(1 downto 0);
-    signal axil_arready              : std_logic;
-    signal axil_arvalid              : std_logic;
-    signal axil_araddr               : std_logic_vector(REGBLOCK_MIN_ADDR_WIDTH - 1 downto 0);
-    signal axil_arprot               : std_logic_vector(2 downto 0);
-    signal axil_rready               : std_logic;
-    signal axil_rvalid               : std_logic;
-    signal axil_rdata                : std_logic_vector(REGBLOCK_DATA_WIDTH - 1 downto 0);
-    signal axil_rresp                : std_logic_vector(1 downto 0);
-    signal hwif_in                   : regblock_in_t;
-    signal hwif_out                  : regblock_out_t;
+    signal axil_awready             : std_logic;
+    signal axil_awvalid             : std_logic;
+    signal axil_awaddr              : std_logic_vector(REGBLOCK_MIN_ADDR_WIDTH - 1 downto 0);
+    signal axil_awprot              : std_logic_vector(2 downto 0);
+    signal axil_wready              : std_logic;
+    signal axil_wvalid              : std_logic;
+    signal axil_wdata               : std_logic_vector(REGBLOCK_DATA_WIDTH - 1 downto 0);
+    signal axil_wstrb               : std_logic_vector(REGBLOCK_DATA_WIDTH / 8 - 1 downto 0);
+    signal axil_bready              : std_logic;
+    signal axil_bvalid              : std_logic;
+    signal axil_bresp               : std_logic_vector(1 downto 0);
+    signal axil_arready             : std_logic;
+    signal axil_arvalid             : std_logic;
+    signal axil_araddr              : std_logic_vector(REGBLOCK_MIN_ADDR_WIDTH - 1 downto 0);
+    signal axil_arprot              : std_logic_vector(2 downto 0);
+    signal axil_rready              : std_logic;
+    signal axil_rvalid              : std_logic;
+    signal axil_rdata               : std_logic_vector(REGBLOCK_DATA_WIDTH - 1 downto 0);
+    signal axil_rresp               : std_logic_vector(1 downto 0);
+    signal hwif_in                  : regblock_in_t;
+    signal hwif_out                 : regblock_out_t;
 
-    signal axil_bad_rresp            : std_logic;
-    signal axil_bad_bresp            : std_logic;
+    signal axil_bad_rresp           : std_logic;
+    signal axil_bad_bresp           : std_logic;
 
     -- VGA registers
-    signal manual_colors             : std_logic_vector(11 downto 0);
+    signal manual_colors            : std_logic_vector(11 downto 0);
 
 begin
 
