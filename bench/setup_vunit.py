@@ -55,6 +55,7 @@
 ## 3.0      14/08/2026  Timothee Charrier   Major refactor: add `VivadoPathHelper` and `VUnitProject` classes to better
 ##                                          handle the simulation/non-simulation modes
 ##          26/09/2026                      Add Questa `vcover` coverage statistics generation when sim is complete
+##          14/12/2026                      Add JanusHDL simulator and add test name to coverage report directory
 ## =====================================================================================================================
 
 import logging
@@ -223,6 +224,11 @@ class VUnitProject:
 
         # Create the VUnit instance and add required built-ins and verification components
         self.vu: VUnit = VUnit.from_args(args=args)
+
+        # Handle JanusHDL package if needed
+        if self.args.simulator == "janushdl":
+            self.vu.add_package(package_name="vunit-janushdl", allow_setup=True)
+
         self.vu.add_vhdl_builtins()
         self.vu.add_verification_components()
 
@@ -441,11 +447,14 @@ class Simulator(VUnitProject, ABC):
         return self
 
     def _execute_simulation(self, *, use_unisim: bool) -> None:
-        """Configure and run the simulator with optional Vivado libraries."""
+        """Configure and run the simulator with optional Vivado libraries.
+
+        Skip adding the unisim/unifast libs for JanusHDL, not needed it keeps the Path to precompiled libraries.
+        """
         simulator: Simulator = self.configure()
         LOGGER.info("Using simulator %s with executable %s", simulator.SIMULATOR_NAME, simulator.EXECUTABLE)
 
-        if use_unisim:
+        if use_unisim and simulator.SIMULATOR_NAME != "janushdl":
             simulator.add_library(library_name="unisim")
             simulator.add_library(library_name="unifast")
 
@@ -885,6 +894,79 @@ class QuestaModelSim(Simulator):
         process_stats.consume_output()
 
 
+class JanusHDL(Simulator):
+    """JanusHDL simulator implementation."""
+
+    SIMULATOR_NAME: str = "janushdl"
+    EXECUTABLE: str = "jhdl"
+    JANUS_XILINX_PRIMITIVE_FILE: Path = Path("~/.cache/janushdl/libraries/amd.txt")
+
+    def _apply_options(self) -> None:
+        """Apply JanusHDL-specific options."""
+        jhdl_a_flags: list[str] = []
+        jhdl_sim_flags: list[str] = []
+
+        # Check if Xilinx primitive libraries are available for JanusHDL
+        if self.use_unisim and not self.JANUS_XILINX_PRIMITIVE_FILE.expanduser().exists():
+            LOGGER.error(
+                (
+                    "ERROR: JanusHDL Xilinx primitive libraries are unavailable. "
+                    "Install them with `jhdl lib compile amd </path/to/Vivado/data/>`"
+                    "Alternatively, pass --without-unisim to use the behavioral PLL model explicitly."
+                ),
+            )
+            raise SystemExit(1)
+
+        self.vu.set_compile_option(
+            name="janushdl.a_flags", value=["--coverage", "--coverage-db", f"{self.results_dir}/coverage_data.jcov"]
+        )
+        self.vu.set_sim_option(name="janushdl.sim_flags", value=[], overwrite=False)
+        self.vu.set_sim_option(name="disable_ieee_warnings", value=True)
+
+        if self.enable_coverage:
+            jhdl_a_flags.append("--coverage")
+            self.vu.set_sim_option(name="enable_coverage", value=True)
+
+        self.vu.set_compile_option(name="janushdl.a_flags", value=jhdl_a_flags)
+        self.vu.set_sim_option(name="janushdl.sim_flags", value=jhdl_sim_flags, overwrite=False)
+
+    def _generate_coverage(self, results: Results) -> None:
+        """Generate JanusHDL coverage report.
+
+        Parameters
+        ----------
+        results : Results
+            The simulation results from VUnit.
+        """
+        output_path: Path = self._get_output_path()
+        coverage_file: Path = output_path / "coverage_data"
+        testbench_names: str = "_".join(self.get_testbench_names())
+        coverage_dir: Path = output_path / f"coverage_report_{testbench_names}_{self.SIMULATOR_NAME}"
+
+        # Merge coverage databases
+        LOGGER.info("Merging coverage files into %s.jcov...", coverage_file)
+        results.merge_coverage(file_name=str(coverage_file))
+        LOGGER.info("Coverage files merged")
+
+        coverage_db = Path(f"{coverage_file}.jcov")
+        if not coverage_db.exists():
+            LOGGER.warning("Coverage database not found at %s", coverage_db)
+            return
+
+        # Generate coverage report
+        LOGGER.info("Generating coverage report to %s...", coverage_dir)
+        cmd: list[str] = ["jhdl", "coverage", "report", str(coverage_db), "--html", str(coverage_dir)]
+        process: Process = Process(args=cmd)
+        process.consume_output()
+        LOGGER.info("Coverage report generated at %s", coverage_dir)
+
+        # Copy to results directory
+        self.results_dir.mkdir(parents=True, exist_ok=True)
+        output_file: Path = self.results_dir / "coverage_data.jcov"
+        shutil.copy2(src=coverage_db, dst=output_file)
+        LOGGER.info("Coverage database copied to %s", output_file)
+
+
 def _create_simulator(
     args: Namespace,
     run_file_dir: Path,
@@ -922,11 +1004,12 @@ def _create_simulator(
         "ghdl": GHDL,
         "questa": QuestaModelSim,
         "modelsim": QuestaModelSim,
+        "janushdl": JanusHDL,
     }
 
     simulator_name: str | None = args.simulator or os.environ.get("VUNIT_SIMULATOR")
     if not simulator_name:
-        for simulator_class in (NVC, GHDL, QuestaModelSim):
+        for simulator_class in simulators.values():
             if shutil.which(cmd=simulator_class.EXECUTABLE):
                 simulator_name = simulator_class.SIMULATOR_NAME
                 break
@@ -1013,6 +1096,14 @@ def create_vunit_cli() -> VUnitCLI:
         action="store_const",
         const="questa",
         help="Use Questa as the simulator (`vsim` executable must be available in PATH)",
+    )
+    simulator_group.add_argument(
+        "--jhdl",
+        "--janushdl",
+        dest="simulator",
+        action="store_const",
+        const="janushdl",
+        help="Use JanusHDL as the simulator (`jhdl` executable must be available in PATH)",
     )
 
     #
