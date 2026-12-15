@@ -900,6 +900,7 @@ class JanusHDL(Simulator):
     SIMULATOR_NAME: str = "janushdl"
     EXECUTABLE: str = "jhdl"
     JANUS_XILINX_PRIMITIVE_FILE: Path = Path("~/.cache/janushdl/libraries/amd.txt")
+    COVERAGE_LIBS_TO_EXCLUDE: ClassVar[set[str]] = {"unisim", "unifast", "vunit_lib", "osvvm", "lib_bench"}
 
     def _apply_options(self) -> None:
         """Apply JanusHDL-specific options."""
@@ -922,7 +923,13 @@ class JanusHDL(Simulator):
 
         if self.enable_coverage:
             self.vu.set_sim_option(name="enable_coverage", value=True)
+            jhdl_sim_flags.append("--coverage=bcefs")
 
+            # Exclude known third-party libraries from coverage collection. Only lib_rtl should be covered for JanusHDL.
+            for lib in self.COVERAGE_LIBS_TO_EXCLUDE:
+                jhdl_sim_flags.extend(["--coverage-exclude", lib])
+
+        jhdl_sim_flags.extend(["--profile", "--profile-top", "40"])
         self.vu.set_compile_option(name="janushdl.a_flags", value=jhdl_a_flags)
         self.vu.set_sim_option(name="janushdl.sim_flags", value=jhdl_sim_flags, overwrite=False)
 
