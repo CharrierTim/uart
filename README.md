@@ -13,7 +13,7 @@ Control & status register (CSR) automation is done with [SystemRDL](https://gith
 
 Most of the design is built from scratch, but some IPs are taken from the [Open Logic FPGA Standard Library](https://github.com/open-logic/open-logic).
 
-![UART top-level FPGA architecture](docs/assets/uart-TOP-FPGA.svg)
+![UART top-level FPGA architecture](hw/doc/assets/uart-TOP-FPGA.svg)
 
 The verification environment used is [VUnit framework](https://github.com/VUnit/vunit).
 

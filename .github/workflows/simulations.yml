@@ -5,16 +5,14 @@ on:
       - main
       - dev
     paths:
-      - "sources/**/*.vhd"
-      - "bench/**"
+      - "hw/**"
       - "pyproject.toml"
       - ".github/actions/simulation/**"
       - ".github/actions/setup-environment/**"
       - ".github/workflows/simulations.yml"
   pull_request:
     paths:
-      - "sources/**/*.vhd"
-      - "bench/**"
+      - "hw/**"
       - "pyproject.toml"
       - ".github/actions/simulation/**"
       - ".github/actions/setup-environment/**"

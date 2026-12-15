@@ -7,6 +7,23 @@ copyright: Copyright &copy; 2026 Timothée Charrier
 repo_name: CharrierTim/uart
 repo_url: https://github.com/CharrierTim/uart
 
+docs_dir: hw
+
+exclude_docs: |
+  **README.md
+  doc/index.md
+  dv/common/
+  dv/models/
+  dv/vunit/
+  ip/**/data/
+  ip/**/dv/
+  ip/**/lint/
+  ip/**/rtl/
+  syn/
+  top_fpga/dv/
+  top_fpga/rtl/
+  vendor/
+
 theme:
   name: material
 
@@ -54,6 +71,8 @@ markdown_extensions:
   # Figures
   - attr_list
   - md_in_html
+  - pymdownx.snippets:
+      base_path: hw
   # Tables
   - admonition
   - pymdownx.details
@@ -79,29 +98,29 @@ extra_javascript:
   - https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/skins/default.js
   - https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/wavedrom.min.js
   # Events
-  - assets/javascripts/onload-events.js
+  - doc/assets/javascripts/onload-events.js
   # Mathjax
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 extra_css:
-  - assets/stylesheets/style.css
+  - doc/assets/stylesheets/style.css
 
 nav:
   - Home: index.md
-  - Usage: usage.md
+  - Usage: doc/usage.md
   - Modules:
-      - Overview: modules/index.md
-      - Top FPGA: modules/top_fpga/top_fpga.md
-      - Clock and Reset Manager: modules/clk_rst_manager/clk_rst_manager.md
-      - Internal Registers: modules/regblock/regblock.md
+      - Overview: doc/modules.md
+      - Top FPGA: top_fpga/doc/top_fpga.md
+      - Clock and Reset Manager: ip/clk_rst_manager/doc/clk_rst_manager.md
+      - Internal Registers: ip/regblock/doc/regblock.md
       - UART:
-          - UART AXI-Lite Bridge: modules/uart/uart_axi_lite_bridge.md
-          - UART RX: modules/uart/uart_rx.md
-          - UART TX: modules/uart/uart_tx.md
+          - UART AXI-Lite Bridge: ip/uart/doc/uart_axi_lite_bridge.md
+          - UART RX: ip/uart/doc/uart_rx.md
+          - UART TX: ip/uart/doc/uart_tx.md
       - SPI:
-          - SPI Master: modules/spi/spi_master.md
+          - SPI Master: ip/spi/doc/spi_master.md
       - VGA:
-          - VGA Controller: modules/vga/vga_controller.md
+          - VGA Controller: ip/vga/doc/vga_controller.md
   - Testbench:
-      - Top FPGA TB: modules/testbench/tb_top_fpga.md
-      - Testcases: modules/testbench/testcases.md
+      - Top FPGA TB: dv/doc/testbench/tb_top_fpga.md
+      - Testcases: dv/doc/testbench/testcases.md

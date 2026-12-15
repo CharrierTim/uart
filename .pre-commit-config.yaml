@@ -10,7 +10,7 @@ ci:
   skip: []
   submodules: false
 
-exclude: "^(cores|bench/models/spi|sources/regblock)/"
+exclude: "^(hw/vendor|hw/ip/regblock/rtl|hw/dv/models/spi)/"
 
 repos:
   # Simple hooks

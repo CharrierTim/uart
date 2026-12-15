@@ -73,7 +73,7 @@ exclude = [
     "oss-cad-suite",
     "site-packages",
     "venv",
-    "cores",
+    "hw/vendor",
 ]
 line-length = 120
 indent-width = 4

@@ -5,10 +5,12 @@ on:
       - main
     paths:
       - "tools/peakrdl/**"
+      - "hw/ip/regblock/data/**"
       - ".github/workflows/rdl-check.yml"
   pull_request:
     paths:
       - "tools/peakrdl/**"
+      - "hw/ip/regblock/data/**"
       - ".github/workflows/rdl-check.yml"
 
 jobs:
