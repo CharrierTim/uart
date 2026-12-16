@@ -4,21 +4,21 @@ Documentation for the UART Project targeting the Zedboard device.
 
 <div class="grid cards" markdown>
 
-* **[IPs](modules.md)**
+- **[IPs](modules.md)** <!-- rumdl-disable-line ul-style -->
 
-  Explore the FPGA modules and their roles.
+    Explore the FPGA modules and their roles.
 
-* **[Registers](../ip/regblock/doc/regblock.md)**
+- **[Registers](../ip/regblock/doc/regblock.md)** <!-- rumdl-disable-line ul-style -->
 
-  Find register addresses, fields, and descriptions.
+    Find register addresses, fields, and descriptions.
 
-* **[Setup and simulation](usage.md)**
+- **[Setup and simulation](usage.md)** <!-- rumdl-disable-line ul-style -->
 
-  Install the tools and run the testbench.
+    Install the tools and run the testbench.
 
-* **[Protocol](../ip/uart/doc/uart_axi_lite_bridge.md#protocol)**
+- **[Protocol](../ip/uart/doc/uart_axi_lite_bridge.md#protocol)** <!-- rumdl-disable-line ul-style -->
 
-  Learn how UART commands read and write registers.
+    Learn how UART commands read and write registers.
 
 </div>
 
@@ -34,10 +34,11 @@ Most of the design is built from scratch, but some IPs are taken from the
 [Open Logic FPGA Standard Library](https://github.com/open-logic/open-logic).
 
 Verification uses the [`VUnit` framework](https://github.com/VUnit/vunit) with code coverage across
-open-source and commercial simulators:
+open-source, free and commercial simulators:
 
 * [`nvc` simulator](https://github.com/nickg/nvc)
 * [`GHDL` simulator](https://github.com/ghdl/ghdl)
+* [JanusHDL simulator](https://que.no/janushdl/)
 * `QuestaSim`/`ModelSim` simulator
 
 Synthesis and implementation are done with Vivado.
@@ -86,7 +87,8 @@ The FPGA design consists of the following main components:
 | **Open-Logic**            | `4.8.0 (5136eedce163fb23fecb647d7a00fc6861e4d6d0)`      |
 | **PeakRDL-regblock-vhdl** | `v1.3.1.1`                                              |
 | **PeakRDL**               | `1.5.0`                                                 |
-| **rdlfmt**                | `0.4.2`                                                 |
+| **rumdl**                 | `0.4.2`                                                 |
+| **rdlfmt**                | `0.3.0`                                                 |
 | **Ruff**                  | `v0.17.7`                                               |
 | **Vivado**                | `2025.2`                                                |
 | **VSG**                   | `VHDL Style Guide (VSG) version: 3.36.0`                |
