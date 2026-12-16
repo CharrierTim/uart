@@ -1,9 +1,9 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-| Date         : Sun Nov 22 11:47:32 2026
+| Date         : Wed Dec 16 20:15:20 2026
 | Host         : fedora1.home running 64-bit unknown
-| Command      : report_drc -file /home/tim/projects/uart/synthesis/results/impl/uart_drc.rpt
+| Command      : report_drc -file /home/tim/projects/uart/hw/syn/results/impl/uart_drc.rpt
 | Design       : TOP_FPGA
 | Device       : xc7z020clg484-1
 | Speed File   : -1

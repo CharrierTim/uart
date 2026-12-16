@@ -1,9 +1,9 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-| Date         : Sun Nov 22 11:47:31 2026
+| Date         : Wed Dec 16 20:15:19 2026
 | Host         : fedora1.home running 64-bit unknown
-| Command      : report_bus_skew -file /home/tim/projects/uart/synthesis/results/impl/uart_bus_skew.rpt
+| Command      : report_bus_skew -file /home/tim/projects/uart/hw/syn/results/impl/uart_bus_skew.rpt
 | Design       : TOP_FPGA
 | Device       : 7z020-clg484
 | Speed File   : -1  PRODUCTION 1.12 2019-11-22
@@ -64,7 +64,7 @@ Id  Position  From                            To                              Co
           {inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[7]} \
           {inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[8]} \
           {inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[9]}]]
-                                                                              Slow             15.385       0.936     14.449
+                                                                              Slow             15.385       0.793     14.592
 
 
 2. Bus Skew Report Per Constraint
@@ -141,26 +141,26 @@ Endpoints: 12
 
 From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
 --------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
-clk_out1_clk_wiz_0    clk_out2_clk_wiz_0    inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[8]/D
-                                                                            inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[1]/D
-                                                                                                            Slow         0.936     14.449
+clk_out1_clk_wiz_0    clk_out2_clk_wiz_0    inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[7]/D
+                                                                            inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[5]/D
+                                                                                                            Slow         0.793     14.592
 
 
-Slack (MET) :             14.449ns  (requirement - actual skew)
-  Endpoint Source:        inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn_reg[8]/C
+Slack (MET) :             14.592ns  (requirement - actual skew)
+  Endpoint Source:        inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn_reg[7]/C
                             (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_0)
-  Endpoint Destination:   inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[8]/D
+  Endpoint Destination:   inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[7]/D
                             (rising edge-triggered cell FDRE clocked by clk_out2_clk_wiz_0)
-  Reference Source:       inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn_reg[1]/C
+  Reference Source:       inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn_reg[5]/C
                             (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_0)
-  Reference Destination:  inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[1]/D
+  Reference Destination:  inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[5]/D
                             (rising edge-triggered cell FDRE clocked by clk_out2_clk_wiz_0)
   Path Type:              Bus Skew (Max at Slow Process Corner)
   Requirement:            15.385ns
-  Endpoint Relative Delay:    1.708ns
-  Reference Relative Delay:   0.080ns
+  Endpoint Relative Delay:    1.563ns
+  Reference Relative Delay:   0.079ns
   Relative CRPR:              0.692ns
-  Actual Bus Skew:            0.936ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+  Actual Bus Skew:            0.793ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
 
 Endpoint path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -175,12 +175,12 @@ Endpoint path:
                                                      -8.866    -6.070 r  inst_CLK_RST_MANAGER/inst_pll/inst/plle2_adv_inst/CLKOUT0
                          net (fo=1, routed)           1.849    -4.221    inst_CLK_RST_MANAGER/inst_pll/inst/clk_out1_clk_wiz_0
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101    -4.120 r  inst_CLK_RST_MANAGER/inst_pll/inst/clkout1_buf/O
-                         net (fo=597, routed)         2.057    -2.063    inst_vga/inst_olo_base_cc_status/i_scc/In_Clk
-    SLICE_X106Y108       FDRE                                         r  inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn_reg[8]/C
+                         net (fo=597, routed)         2.056    -2.064    inst_vga/inst_olo_base_cc_status/i_scc/In_Clk
+    SLICE_X108Y110       FDRE                                         r  inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn_reg[7]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X106Y108       FDRE (Prop_fdre_C_Q)         0.419    -1.644 r  inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn_reg[8]/Q
-                         net (fo=1, routed)           0.664    -0.979    inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn[8]
-    SLICE_X106Y107       FDRE                                         r  inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[8]/D
+    SLICE_X108Y110       FDRE (Prop_fdre_C_Q)         0.478    -1.586 r  inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn_reg[7]/Q
+                         net (fo=1, routed)           0.482    -1.104    inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn[7]
+    SLICE_X107Y110       FDRE                                         r  inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[7]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk_out2_clk_wiz_0 rise edge)
@@ -193,15 +193,15 @@ Endpoint path:
                                                      -7.970    -5.369 r  inst_CLK_RST_MANAGER/inst_pll/inst/plle2_adv_inst/CLKOUT1
                          net (fo=1, routed)           1.686    -3.683    inst_CLK_RST_MANAGER/inst_pll/inst/clk_out2_clk_wiz_0
     BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.091    -3.592 r  inst_CLK_RST_MANAGER/inst_pll/inst/clkout2_buf/O
-                         net (fo=73, routed)          1.859    -1.733    inst_vga/inst_olo_base_cc_status/i_scc/Out_Clk
-    SLICE_X106Y107       FDRE                                         r  inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[8]/C
-                         clock pessimism             -0.701    -2.433
-    SLICE_X106Y107       FDRE (Setup_fdre_C_D)       -0.254    -2.687    inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[8]
+                         net (fo=73, routed)          1.858    -1.734    inst_vga/inst_olo_base_cc_status/i_scc/Out_Clk
+    SLICE_X107Y110       FDRE                                         r  inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[7]/C
+                         clock pessimism             -0.701    -2.434
+    SLICE_X107Y110       FDRE (Setup_fdre_C_D)       -0.233    -2.667    inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[7]
   -------------------------------------------------------------------
-                         data arrival                          -0.979
-                         clock arrival                         -2.687
+                         data arrival                          -1.104
+                         clock arrival                         -2.667
   -------------------------------------------------------------------
-                         relative delay                         1.708
+                         relative delay                         1.563
 
 Reference path:
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -216,12 +216,12 @@ Reference path:
                                                      -7.970    -5.369 r  inst_CLK_RST_MANAGER/inst_pll/inst/plle2_adv_inst/CLKOUT0
                          net (fo=1, routed)           1.686    -3.683    inst_CLK_RST_MANAGER/inst_pll/inst/clk_out1_clk_wiz_0
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    -3.592 r  inst_CLK_RST_MANAGER/inst_pll/inst/clkout1_buf/O
-                         net (fo=597, routed)         1.858    -1.734    inst_vga/inst_olo_base_cc_status/i_scc/In_Clk
-    SLICE_X109Y109       FDRE                                         r  inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn_reg[1]/C
+                         net (fo=597, routed)         1.855    -1.737    inst_vga/inst_olo_base_cc_status/i_scc/In_Clk
+    SLICE_X106Y113       FDRE                                         r  inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn_reg[5]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X109Y109       FDRE (Prop_fdre_C_Q)         0.367    -1.367 r  inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn_reg[1]/Q
-                         net (fo=1, routed)           0.277    -1.090    inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn[1]
-    SLICE_X109Y108       FDRE                                         r  inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[1]/D
+    SLICE_X106Y113       FDRE (Prop_fdre_C_Q)         0.367    -1.370 r  inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn_reg[5]/Q
+                         net (fo=1, routed)           0.283    -1.087    inst_vga/inst_olo_base_cc_status/i_scc/DataLatchIn[5]
+    SLICE_X106Y112       FDRE                                         r  inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[5]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk_out2_clk_wiz_0 rise edge)
@@ -234,12 +234,12 @@ Reference path:
                                                      -8.866    -6.070 r  inst_CLK_RST_MANAGER/inst_pll/inst/plle2_adv_inst/CLKOUT1
                          net (fo=1, routed)           1.849    -4.221    inst_CLK_RST_MANAGER/inst_pll/inst/clk_out2_clk_wiz_0
     BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.101    -4.120 r  inst_CLK_RST_MANAGER/inst_pll/inst/clkout2_buf/O
-                         net (fo=73, routed)          2.057    -2.063    inst_vga/inst_olo_base_cc_status/i_scc/Out_Clk
-    SLICE_X109Y108       FDRE                                         r  inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[1]/C
-                         clock pessimism              0.701    -1.362
-    SLICE_X109Y108       FDRE (Hold_fdre_C_D)         0.192    -1.170    inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[1]
+                         net (fo=73, routed)          2.054    -2.066    inst_vga/inst_olo_base_cc_status/i_scc/Out_Clk
+    SLICE_X106Y112       FDRE                                         r  inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[5]/C
+                         clock pessimism              0.701    -1.365
+    SLICE_X106Y112       FDRE (Hold_fdre_C_D)         0.199    -1.166    inst_vga/inst_olo_base_cc_status/i_scc/Out_Data_Sig_reg[5]
   -------------------------------------------------------------------
-                         data arrival                          -1.090
-                         clock arrival                         -1.170
+                         data arrival                          -1.087
+                         clock arrival                         -1.166
   -------------------------------------------------------------------
-                         relative delay                         0.080
+                         relative delay                         0.079
