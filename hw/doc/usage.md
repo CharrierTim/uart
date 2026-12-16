@@ -2,15 +2,17 @@
 
 ## Prerequisites
 
-- **Python**:  Version 3.10 or higher
-- [**NVC**](https://github.com/nickg/nvc/releases/tag/r1.23.1): `Version r1.23.1`
-- **Vivado**: `Version 2025.2`
+- **Python**: Version 3.11 or higher
+- At least one supported simulator: [**NVC**](https://github.com/nickg/nvc/releases),
+  [**GHDL**](https://github.com/ghdl/ghdl/releases), [**JanusHDL](https://que.no/janushdl/) or **QuestaSim/ModelSim**
+- **Vivado**: Version 2025.2 (only required for synthesis and implementation)
 
-Also tested with:
+Known-tested simulator versions:
 
-- [**NVC**](https://github.com/nickg/nvc/releases): `Version r1.18.2`, `Version r1.19.3` and `Version r1.20.1`,
-  `Version r1.21.1`, `Version r1.22.0`, `Version r1.23.0`
-- [**GHDL**](https://github.com/ghdl/ghdl/releases/tag/v6.0.0-rc2): `GHDL 6.0.0-rc2 (6.0.0.rc2.r0.gb981f25f3) [Dunoon edition]`
+- [**NVC**](https://github.com/nickg/nvc/releases):
+  `r1.23.1`; also tested with `r1.18.2`, `r1.19.3`, `r1.20.1`, `r1.21.1`, `r1.22.0`, and `r1.23.0`
+- [**GHDL**](https://github.com/ghdl/ghdl/releases/tag/v6.0.0-rc2): `6.0.0-rc2`
+- [**JanusHDL**](https://que.no/janushdl/): `0.37.0` and `0.39.0`
 - **QuestaSim**: `Questa Altera Starter FPGA Edition-64 vsim 2025.2 Simulator 2025.05 May 31 2025`
 
 ## Installation
@@ -19,38 +21,39 @@ Also tested with:
 
 Clone the repo and initialize the submodules:
 
-```bash
+``` bash
 git clone --recursive https://github.com/CharrierTim/uart.git
 cd uart
 ```
 
 If you already cloned the repository without `--recursive`, initialize the submodules:
 
-```bash
+``` bash
 git submodule update --init --recursive
 ```
 
 ### 2. Set Up Python Environment
 
 !!! bug
+
     `uv` requires version >= 0.11.15
 
     Without a higher or equal version, you may encounter an error with `VUnit`.
     See [this issue](https://github.com/astral-sh/uv/issues/9822) for more details.
 
-Create a Python virtual environment and install the required dependencies:
+Create the project environment and install the dependencies from `uv.lock`:
 
 === "Linux/macOS"
 
     === "`uv`"
 
-        ```bash
-        uv venv
+        ``` bash
+        uv sync
         ```
 
     === "`pip`"
 
-        ```bash
+        ``` bash
         python3 -m venv .venv
         source .venv/bin/activate
         pip install .
@@ -60,13 +63,13 @@ Create a Python virtual environment and install the required dependencies:
 
     === "`uv`"
 
-        ```bash
-        uv venv
+        ``` bash
+        uv sync
         ```
 
     === "`pip`"
 
-        ```bash
+        ``` bash
         python -m venv .venv
         .venv\Scripts\activate
         pip install .
@@ -74,10 +77,11 @@ Create a Python virtual environment and install the required dependencies:
 
 ## Running Tests
 
-!!! important
-    Make sure to compile Unisim/Unifast libraries (e.g., `nvc --install vivado`).
-    If Unisim/Unifast libraries are not found when running the tests, you can update the script `hw/top_fpga/dv/run.py`
-    and update the line `simulator.add_library(library_name="unisim", library_path="your_path_to_unisim")`.
+!!! note
+
+    The top-level examples below use `--without_unisim` and the included behavioral PLL model, so they do not require
+    Vivado's precompiled Unisim/Unifast libraries. To use the Xilinx PLL simulation netlist instead, install the
+    simulator-specific libraries (for example, `nvc --install vivado`) and omit `--without_unisim`.
 
 ### Basic Test Execution
 
@@ -87,13 +91,13 @@ To run the top-level FPGA testbench:
 
     === "`uv`"
 
-        ```bash
+        ``` bash
         uv run hw/top_fpga/dv/run.py --without_unisim
         ```
 
     === "`pip`"
 
-        ```bash
+        ``` bash
         source .venv/bin/activate
         python3 hw/top_fpga/dv/run.py --without_unisim
         ```
@@ -102,13 +106,13 @@ To run the top-level FPGA testbench:
 
     === "`uv`"
 
-        ```bash
+        ``` bash
         uv run hw/top_fpga/dv/run.py --without_unisim
         ```
 
     === "`pip`"
 
-        ```bash
+        ``` bash
         .venv\Scripts\activate
         python hw/top_fpga/dv/run.py --without_unisim
         ```
@@ -121,13 +125,13 @@ Run testcases in parallel using multiple threads for faster execution:
 
     === "`uv`"
 
-        ```bash
+        ``` bash
         uv run hw/top_fpga/dv/run.py -p0 --without_unisim
         ```
 
     === "`pip`"
 
-        ```bash
+        ``` bash
         source .venv/bin/activate
         python3 hw/top_fpga/dv/run.py -p0 --without_unisim
         ```
@@ -136,13 +140,13 @@ Run testcases in parallel using multiple threads for faster execution:
 
     === "`uv`"
 
-        ```bash
+        ``` bash
         uv run hw/top_fpga/dv/run.py -p0 --without_unisim
         ```
 
     === "`pip`"
 
-        ```bash
+        ``` bash
         .venv\Scripts\activate
         python hw/top_fpga/dv/run.py -p0 --without_unisim
         ```
@@ -160,13 +164,13 @@ Enable code coverage collection and generate an HTML coverage report:
 
     === "`uv`"
 
-        ```bash
+        ``` bash
         uv run hw/top_fpga/dv/run.py --coverage --without_unisim
         ```
 
     === "`pip`"
 
-        ```bash
+        ``` bash
         source .venv/bin/activate
         python3 hw/top_fpga/dv/run.py --coverage --without_unisim
         ```
@@ -175,13 +179,13 @@ Enable code coverage collection and generate an HTML coverage report:
 
     === "`uv`"
 
-        ```bash
+        ``` bash
         uv run hw/top_fpga/dv/run.py --coverage --without_unisim
         ```
 
     === "`pip`"
 
-        ```bash
+        ``` bash
         .venv\Scripts\activate
         python hw/top_fpga/dv/run.py --coverage --without_unisim
         ```
@@ -193,17 +197,17 @@ Open `vunit_out/coverage_report/index.html` in your browser to view the results.
 
 Run the following command from the project root:
 
-```bash
+``` bash
 vivado -mode batch -nojournal -source hw/syn/scripts/run_synthesis.tcl
 ```
 
 ## Additional Options
 
 - `--vhdl-ls`: Generate a `vhdl_ls` configuration file for [vhdl_ls](https://github.com/VHDL-LS/rust_hdl_vscode)
-    language server integration. The file will be generated in the project root as `vhdl_ls.toml`. This mode does not
-    require a simulator, and simulator selection flags are accepted but ignored.
+  language server integration. The file will be generated in the project root as `vhdl_ls.toml`. This mode does not
+  require a simulator, and simulator selection flags are accepted but ignored.
 
-When Vivado Unisim sources are unavailable, both simulation and VHDL-LS generation require `--without-unisim` explicitly
+When Vivado Unisim sources are unavailable, both simulation and VHDL-LS generation require `--without_unisim` explicitly
 to select the behavioral PLL model.
 
 The script auto-detects the simulator (1. `nvc` or 2. `GHDL` or 3. `QuestaSim`/`ModelSim`) but you can also explicitly specify
@@ -220,13 +224,13 @@ Run the following command to get more help with `VUnit` options:
 
     === "`uv`"
 
-        ```bash
+        ``` bash
         uv run hw/top_fpga/dv/run.py --help
         ```
 
     === "`pip`"
 
-        ```bash
+        ``` bash
         python3 hw/top_fpga/dv/run.py --help
         ```
 
@@ -234,13 +238,13 @@ Run the following command to get more help with `VUnit` options:
 
     === "`uv`"
 
-        ```bash
+        ``` bash
         uv run hw/top_fpga/dv/run.py --help
         ```
 
     === "`pip`"
 
-        ```bash
+        ``` bash
         .venv\Scripts\activate
         python hw/top_fpga/dv/run.py --help
         ```
@@ -258,13 +262,13 @@ To generate the register block, run the following command in the `root` folder:
 
     === "`uv`"
 
-        ```bash
+        ``` bash
         uv run tools/peakrdl/script/generate_regblock.py
         ```
 
     === "`pip`"
 
-        ```bash
+        ``` bash
         source .venv/bin/activate
         python3 tools/peakrdl/script/generate_regblock.py
         ```
@@ -273,18 +277,16 @@ To generate the register block, run the following command in the `root` folder:
 
     === "`uv`"
 
-        ```bash
-    uv run tools/peakrdl/script/generate_regblock.py
-    ```
+        ``` bash
+        uv run tools/peakrdl/script/generate_regblock.py
+        ```
 
     === "`pip`"
 
-        ```bash
+        ``` bash
         .venv\Scripts\activate
         python tools/peakrdl/script/generate_regblock.py
         ```
-    uv run tools/peakrdl/script/generate_regblock.py
-    ```
 
 VHDL source files for the register block are generated under the `hw/ip/regblock/rtl` folder.
 

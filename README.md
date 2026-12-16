@@ -2,7 +2,7 @@
 
 ## Documentation
 
-For full documentation and usage, visit:  **<https://charriertim.github.io/uart>**
+For full documentation and usage, visit **<https://charriertim.github.io/uart/>**.
 
 ## Summary
 

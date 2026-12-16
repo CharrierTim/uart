@@ -58,7 +58,7 @@ to the `CLK_VGA` clock domain.
 
 ## Architecture
 
-![VGA Controller Architecture](../../../doc/assets/uart.drawio){ page="VGA-CONTROLLER" }
+<div data-drawio="ULCzbBcuHW_X1jjzLLpb" aria-label="VGA Controller Architecture"></div>
 
 ---
 

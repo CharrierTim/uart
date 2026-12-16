@@ -39,6 +39,7 @@ Register indicating the git hash of the repository at the time of bitstream gene
 ### Fields
 
 <!-- markdownlint-disable -->
+
 <script type="WaveDrom">
 {"reg": [{"name": "hash", "bits": 32, "attr": ["ro"], "rotate": 0}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
 </script>
@@ -50,6 +51,7 @@ Register indicating the git hash of the repository at the time of bitstream gene
 | 31:0  |  ro   |   -   | hash | Git hash value when the bitstream was generated. |
 
 </div>
+
 <!-- markdownlint-enable -->
 
 ## git_status register
@@ -65,6 +67,7 @@ there were no uncommitted changes (clean).
 ### Fields
 
 <!-- markdownlint-disable -->
+
 <script type="WaveDrom">
 {"reg": [{"name": "status", "bits": 1, "attr": ["ro"], "rotate": -90}, {"bits": 31}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
 </script>
@@ -77,6 +80,7 @@ there were no uncommitted changes (clean).
 |   0   |  ro   | `0b0000000000000000000000000000000-` | status | Git status value: - 0: Clean (no uncommitted changes) - 1: Dirty (uncommitted changes) |
 
 </div>
+
 <!-- markdownlint-enable -->
 
 ## fpga_id register
@@ -90,6 +94,7 @@ Register indicating the FPGA identification information.
 ### Fields
 
 <!-- markdownlint-disable -->
+
 <script type="WaveDrom">
 {"reg": [{"name": "id", "bits": 32, "attr": ["ro"], "rotate": 0}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
 </script>
@@ -101,6 +106,7 @@ Register indicating the FPGA identification information.
 | 31:0  |  ro   |   -   | id   | FPGA ID value. |
 
 </div>
+
 <!-- markdownlint-enable -->
 
 ## spi_tx_control register
@@ -114,6 +120,7 @@ Register used to send data over SPI. Writing to this register starts the SPI tra
 ### Fields
 
 <!-- markdownlint-disable -->
+
 <script type="WaveDrom">
 {"reg": [{"name": "tx_data", "bits": 8, "attr": ["rw"], "rotate": 0}, {"name": "tx_data_valid", "bits": 1, "attr": ["rw"], "rotate": -90}, {"bits": 23}], "config": {"lanes": 1, "fontsize": 10, "vspace": 150}}
 </script>
@@ -127,6 +134,7 @@ Register used to send data over SPI. Writing to this register starts the SPI tra
 |  7:0  |  rw   | `0x0` | tx_data       | TX data to be sent.                                                                                             |
 
 </div>
+
 <!-- markdownlint-enable -->
 
 ## spi_rx_data register
@@ -140,6 +148,7 @@ Register used to receive data over SPI.
 ### Fields
 
 <!-- markdownlint-disable -->
+
 <script type="WaveDrom">
 {"reg": [{"name": "rx_data", "bits": 8, "attr": ["ro"], "rotate": 0}, {"bits": 24}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
 </script>
@@ -152,6 +161,7 @@ Register used to receive data over SPI.
 |  7:0  |  ro   | `0x0` | rx_data | RX data received over SPI. |
 
 </div>
+
 <!-- markdownlint-enable -->
 
 ## vga_color_control register
@@ -166,6 +176,7 @@ The color is specified in RGB format, with 4 bits for each channel (red, green, 
 ### Fields
 
 <!-- markdownlint-disable -->
+
 <script type="WaveDrom">
 {"reg": [{"name": "blue", "bits": 4, "attr": ["rw"], "rotate": 0}, {"name": "green", "bits": 4, "attr": ["rw"], "rotate": 0}, {"name": "red", "bits": 4, "attr": ["rw"], "rotate": 0}, {"bits": 20}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
 </script>
@@ -180,6 +191,7 @@ The color is specified in RGB format, with 4 bits for each channel (red, green, 
 |  3:0  |  rw   | `0x0` | blue  | Blue  channel intensity (0-15). |
 
 </div>
+
 <!-- markdownlint-enable -->
 
 ## ios_status register
@@ -195,6 +207,7 @@ Register used to read the status of the input switches or leds.
 ### Fields
 
 <!-- markdownlint-disable -->
+
 <script type="WaveDrom">
 {"reg": [{"name": "switch_0", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "switch_1", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "switch_2", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "switch_3", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "switch_4", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "switch_5", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "switch_6", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "switch_7", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "reset_status", "bits": 1, "attr": ["ro"], "rotate": -90}, {"bits": 23}], "config": {"lanes": 1, "fontsize": 10, "vspace": 140}}
 </script>
@@ -215,6 +228,7 @@ Register used to read the status of the input switches or leds.
 |   0   |  ro   | `0x0` | switch_0     | Status of switch 0                                                    |
 
 </div>
+
 <!-- markdownlint-enable -->
 
 ## bad_address_counter register
@@ -228,6 +242,7 @@ Register used to count the number of bad address accesses.
 ### Fields
 
 <!-- markdownlint-disable -->
+
 <script type="WaveDrom">
 {"reg": [{"name": "count", "bits": 32, "attr": ["ro"], "rotate": 0}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
 </script>
@@ -239,6 +254,7 @@ Register used to count the number of bad address accesses.
 | 31:0  |  ro   | `0x0` | count | Counter value, incremented on each bad address access. |
 
 </div>
+
 <!-- markdownlint-enable -->
 
 ## bad_address_reset_config register
@@ -252,6 +268,7 @@ Register used to configure the bad address reset behavior.
 ### Fields
 
 <!-- markdownlint-disable -->
+
 <script type="WaveDrom">
 {"reg": [{"name": "max_bad_address_count", "bits": 8, "attr": ["rw"]}, {"name": "bad_address_rst_req_en", "bits": 1, "attr": ["rw"], "rotate": -90}, {"bits": 23}], "config": {"lanes": 1, "fontsize": 10, "vspace": 160}}
 </script>
@@ -265,6 +282,7 @@ Register used to configure the bad address reset behavior.
 |  7:0  |  rw   | `0x14` | [max_bad_address_count](#bad_address_reset_configmax_bad_address_count)   |
 
 </div>
+
 <!-- markdownlint-enable -->
 
 #### bad_address_reset_config.bad_address_rst_req_en
@@ -293,6 +311,7 @@ Register used to count the number of UART start bit errors.
 ### Fields
 
 <!-- markdownlint-disable -->
+
 <script type="WaveDrom">
 {"reg": [{"name": "count", "bits": 32, "attr": ["ro"], "rotate": 0}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
 </script>
@@ -304,6 +323,7 @@ Register used to count the number of UART start bit errors.
 | 31:0  |  ro   | `0x0` | count | Counter value, incremented on each UART start bit error |
 
 </div>
+
 <!-- markdownlint-enable -->
 
 ## uart_stop_bit_error_counter register
@@ -317,6 +337,7 @@ Register used to count the number of UART stop bit errors.
 ### Fields
 
 <!-- markdownlint-disable -->
+
 <script type="WaveDrom">
 {"reg": [{"name": "count", "bits": 32, "attr": ["ro"], "rotate": 0}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
 </script>
@@ -328,6 +349,7 @@ Register used to count the number of UART stop bit errors.
 | 31:0  |  ro   | `0x0` | count | Counter value, incremented on each UART stop bit error |
 
 </div>
+
 <!-- markdownlint-enable -->
 
 ## test_register_1 register
@@ -341,6 +363,7 @@ Register used to test a 32-bit read/write register with all bits used for data.
 ### Fields
 
 <!-- markdownlint-disable -->
+
 <script type="WaveDrom">
 {"reg": [{"name": "test_bits", "bits": 32, "attr": ["rw"], "rotate": 0}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
 </script>
@@ -352,6 +375,7 @@ Register used to test a 32-bit read/write register with all bits used for data.
 | 31:0  |  rw   | `0x0` | test_bits | Test bits   |
 
 </div>
+
 <!-- markdownlint-enable -->
 
 ## test_register_2 register
@@ -365,6 +389,7 @@ Register used to test a 32-bit read/write register with all bits used for data.
 ### Fields
 
 <!-- markdownlint-disable -->
+
 <script type="WaveDrom">
 {"reg": [{"name": "test_bits", "bits": 32, "attr": ["rw"], "rotate": 0}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
 </script>
@@ -376,4 +401,5 @@ Register used to test a 32-bit read/write register with all bits used for data.
 | 31:0  |  rw   | `0x0` | test_bits | Test bits   |
 
 </div>
+
 <!-- markdownlint-enable -->

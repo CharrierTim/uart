@@ -4,7 +4,7 @@
 
 The following figure depicts the Testbench:
 
-![Testbench Diagram](../../../doc/assets/uart.drawio){ page="TB-TOP-FPGA" }
+<div data-drawio="jjDI2FbExjtfmwY8DEII" aria-label="Testbench Diagram"></div>
 
 ## Types
 
@@ -286,7 +286,7 @@ The process defines two variables:
 
 This process verifies the VGA horizontal synchronization (HSYNC) timing.
 
-![VGA Horizontal Timings](../../../doc/assets/uart.drawio){ page="VGA-HORIZONTAL-DIAGRAM" }
+<div data-drawio="asQmnde3uVwlkt7J2dOQ" aria-label="VGA Horizontal Timings"></div>
 
 #### Parameters
 
@@ -322,7 +322,7 @@ The process defines two variables:
 
 This process verifies the VGA vertical synchronization (VSYNC) timing.
 
-![VGA Vertical Timings](../../../doc/assets/uart.drawio){ page="VGA-VERTICAL-DIAGRAM" }
+<div data-drawio="ve_QyDLjLM1akHPh_TKs" aria-label="VGA Vertical Timings"></div>
 
 #### Parameters
 

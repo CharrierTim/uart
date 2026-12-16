@@ -75,6 +75,8 @@ The FPGA uses a PLL (`clk_wiz_0`) to generate internal clocks from the input clo
 | `G_ASYNC_RST_OUTPUT`          | boolean   | false         | False -> Reset signal is asserted synchronously.                   |
 | `G_RESYNC_NB_STAGES`          | positive  | 0d3           | Number of synchronization stages for the multi-stage synchronizer. |
 
+</div>
+
 ---
 
 ## Inputs and Outputs
@@ -99,7 +101,7 @@ The FPGA uses a PLL (`clk_wiz_0`) to generate internal clocks from the input clo
 
 ## Architecture
 
-![Clock-reset-manager Architecture](../../../doc/assets/uart.drawio){ page="CLK-RST-MANAGER" }
+<div data-drawio="wN1OFyb_n8awBQxDj4l6" aria-label="Clock-reset-manager Architecture"></div>
 
 ---
 
@@ -107,8 +109,6 @@ The FPGA uses a PLL (`clk_wiz_0`) to generate internal clocks from the input clo
 
 The FPGA instantiates the [`clk_wiz_0`](https://docs.amd.com/r/en-US/pg065-clk-wiz/Clocking-Wizard-v6.0-LogiCORE-IP-Product-Guide)
 wired to generate the internal system and VGA clocks from the external clock. The PLL is reset by asserting `PAD_I_ARST_P`.
-
-</div>
 
 The FPGA instantiates the [`olo_base_reset_gen`](https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_reset_gen.md)
 module with the following generics for the system clock domain reset:

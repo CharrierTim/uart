@@ -46,7 +46,7 @@ It supports configurable baud rates.
 The UART transmitter consists of three main components that work together to serialize and transmit data at the
 configured baud rate.
 
-![UART TX Architecture](../../../doc/assets/uart.drawio){ page="UART-TX" }
+<div data-drawio="DTvN1IQpSvsIQSMBPny-" aria-label="UART TX Architecture"></div>
 
 ### Clock Divider
 
@@ -80,7 +80,7 @@ The transmitter operates in two distinct modes for data handling:
 In the `STATE_IDLE` state, the shift register is loaded with the complete transmission frame when the valid flag is
 asserted. The frame structure is:
 
-```none
+``` none
   [Stop bit | Data byte | Start bit]
   [    1    | D7 ... D0 |     0    ]
        ↑                      ↑
@@ -110,7 +110,7 @@ This right-shift operation ensures that:
 The output signal `O_UART_TX` continuously reflects the LSB (bit 0) of the shift register, which contains the current
 bit being transmitted.
 
-```none
+``` none
 Transmission sequence for data byte 0x5A (0b01011010):
 Time →
 Bit  : [START| D0 | D1 | D2 | D3 | D4 | D5 | D6 | D7 |STOP]
@@ -125,7 +125,7 @@ Value:   0     0    1    0    1    1    0    1    0    1
 
 The UART FSM handling is defined as:
 
-![UART TX FSM](../../../doc/assets/uart.drawio){ page="UART-TX-FSM" }
+<div data-drawio="bXIvAD2c1BtZyD6MYzc4" aria-label="UART TX FSM"></div>
 
 Where the following transitions are defined:
 

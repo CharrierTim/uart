@@ -12,7 +12,7 @@ Top-Level of the FPGA.
 
 The following figure depicts the Top-Level:
 
-![UART Top FPGA](../../doc/assets/uart.drawio){ page="TOP-FPGA" }
+<div data-drawio="cJXv286sOCk7fawuext4" aria-label="UART Top FPGA"></div>
 
 ---
 

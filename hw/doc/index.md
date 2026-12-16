@@ -1,6 +1,26 @@
-# UART PROJECT
+# UART project
 
 Documentation for the UART Project targeting the Zedboard device.
+
+<div class="grid cards" markdown>
+
+- **[IPs](modules.md)**
+
+    Explore the FPGA modules and their roles.
+
+- **[Registers](../ip/regblock/doc/regblock.md)**
+
+    Find register addresses, fields, and descriptions.
+
+- **[Setup and simulation](usage.md)**
+
+    Install the tools and run the testbench.
+
+- **[Protocol](../ip/uart/doc/uart_axi_lite_bridge.md#protocol)**
+
+    Learn how UART commands read and write registers.
+
+</div>
 
 ## Overview
 
@@ -24,9 +44,9 @@ Synthesis and implementation are done with Vivado.
 
 The FPGA design consists of the following main components:
 
-![UART Top FPGA](doc/assets/uart.drawio){ page="TOP-FPGA" }
+<div data-drawio="cJXv286sOCk7fawuext4" aria-label="UART Top FPGA"></div>
 
-See the [top_fpga module documentation](top_fpga/doc/top_fpga.md) for design details and instantiated modules.
+[see how the FPGA modules connect](../top_fpga/doc/top_fpga.md)
 
 ## List of Abbreviations
 
@@ -65,7 +85,7 @@ See the [top_fpga module documentation](top_fpga/doc/top_fpga.md) for design det
 | **PeakRDL-regblock-vhdl** | `v1.3.1.1`                                              |
 | **PeakRDL**               | `1.5.0`                                                 |
 | **rdlfmt**                | `0.4.2`                                                 |
-| **Ruff**                  | `v0.17.6`                                               |
+| **Ruff**                  | `v0.17.7`                                               |
 | **Vivado**                | `2025.2`                                                |
 | **VSG**                   | `VHDL Style Guide (VSG) version: 3.36.0`                |
 | **VUnit**                 | `5.0.0.dev17`                                           |
@@ -157,9 +177,9 @@ The FPGA defines the following inputs/outputs:
 
 ## Design architecture
 
-- [FPGA modules](top_fpga/doc/top_fpga.md)
+- [FPGA modules and their roles](modules.md)
 
 ## Testbench
 
-- [Testbench description](dv/doc/testbench/tb_top_fpga.md)
-- [Testcases description](dv/doc/testbench/testcases.md)
+- [Testbench description](../dv/doc/testbench/tb_top_fpga.md)
+- [Testcases description](../dv/doc/testbench/testcases.md)

@@ -44,7 +44,7 @@ VHDL Source: [spi_master.vhd](https://github.com/CharrierTim/uart/blob/main/hw/i
 
 ## Architecture
 
-![SPI Master Architecture](../../../doc/assets/uart.drawio){ page="SPI-MASTER" }
+<div data-drawio="gseI7vsbhLUP3XpTemW0" aria-label="SPI Master Architecture"></div>
 
 ### Configurations
 
@@ -52,7 +52,7 @@ The SPI master supports all four standard SPI modes, determined by the Clock Pol
 
 #### Mode 0: CPOL=0, CPHA=0
 
-![SPI timing diagram for CPOL=0, CPHA=0](../../../doc/assets/uart.drawio){ page="SPI-MASTER-CPOL0-CPHA0" }
+<div data-drawio="aslzYhZLhhsEwL0yhZGO" aria-label="SPI timing diagram for CPOL=0, CPHA=0"></div>
 
 In this mode:
 
@@ -64,7 +64,7 @@ In this mode:
 
 #### Mode 1: CPOL=0, CPHA=1
 
-![SPI timing diagram for CPOL=0, CPHA=1](../../../doc/assets/uart.drawio){ page="SPI-MASTER-CPOL0-CPHA1" }
+<div data-drawio="9ATvc_DJVvqFrUd-iWFJ" aria-label="SPI timing diagram for CPOL=0, CPHA=1"></div>
 
 In this mode:
 
@@ -76,7 +76,7 @@ In this mode:
 
 #### Mode 2: CPOL=1, CPHA=0
 
-![SPI timing diagram for CPOL=1, CPHA=0](../../../doc/assets/uart.drawio){ page="SPI-MASTER-CPOL1-CPHA0" }
+<div data-drawio="PQDPvQ8wG4isDDiot6Sx" aria-label="SPI timing diagram for CPOL=1, CPHA=0"></div>
 
 In this mode:
 
@@ -88,7 +88,7 @@ In this mode:
 
 #### Mode 3: CPOL=1, CPHA=1
 
-![SPI timing diagram for CPOL=1, CPHA=1](../../../doc/assets/uart.drawio){ page="SPI-MASTER-CPOL1-CPHA1" }
+<div data-drawio="mI0wAH46Fs5BVAaaYX4c" aria-label="SPI timing diagram for CPOL=1, CPHA=1"></div>
 
 In this mode:
 
@@ -99,6 +99,7 @@ In this mode:
 ---
 
 !!! note
+
     "Output" refers to when data is driven onto the MOSI/MISO lines. "Sampled" refers to when data is captured/registered
     from the input line.
 
@@ -108,7 +109,7 @@ In this mode:
 
 The SPI FSM handling is defined as:
 
-![SPI Master FSM](../../../doc/assets/uart.drawio){ page="SPI-MASTER-FSM" }
+<div data-drawio="yTfB6ffAKmMSHQiCB4Bl" aria-label="SPI Master FSM"></div>
 
 Where the following transitions are defined:
 

@@ -8,9 +8,6 @@ dependencies = [
     # Keep sorted
     "docstrfmt",
     "gcovr",
-    "mkdocs-drawio",
-    "mkdocs-material",
-    "mkdocs",
     "peakrdl-markdown",
     "peakrdl-regblock-vhdl",
     "peakrdl",
@@ -23,6 +20,7 @@ dependencies = [
     "vsg",
     "vunit-hdl @ git+https://github.com/VUnit/vunit.git@master",
     "vunit-janushdl @ git+https://github.com/CharrierTim/vunit-janushdl.git@feature/add-janushdl-coverage",
+    "zensical",
 ]
 license = "MIT"
 license-files = ["LICENSE"]

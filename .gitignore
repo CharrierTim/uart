@@ -6,8 +6,9 @@
 **/*.egg-info
 **/build
 
-# Mkdocs
+# Zensical
 **/site
+/.cache/
 
 # VUnit
 **/vunit_out
