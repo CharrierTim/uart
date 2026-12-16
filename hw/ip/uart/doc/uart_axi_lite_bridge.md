@@ -1,13 +1,15 @@
 # UART AXI Lite Bridge
 
-VHDL Source: [uart_axi_lite_bridge.vhd](https://github.com/CharrierTim/uart/blob/main/hw/ip/uart/rtl/uart_axi_lite_bridge.vhd)
+VHDL Source:
+[uart_axi_lite_bridge.vhd](https://github.com/CharrierTim/uart/blob/main/hw/ip/uart/rtl/uart_axi_lite_bridge.vhd)
 
 ## Description
 
 The UART AXI Lite Bridge module implements a UART controller that interfaces with an AXI Lite bus.
-It allows reading and writing 32-bit values to/from the AXI Lite bus through a simple ASCII-based UART protocol.
+It allows reading and writing 32-bit values to/from the AXI Lite bus through a simple ASCII-based
+UART protocol.
 
----
+______________________________________________________________________
 
 ## Generics
 
@@ -21,7 +23,7 @@ It allows reading and writing 32-bit values to/from the AXI Lite bus through a s
 
 </div>
 
----
+______________________________________________________________________
 
 ## Inputs and Outputs
 
@@ -57,17 +59,18 @@ It allows reading and writing 32-bit values to/from the AXI Lite bus through a s
 
 </div>
 
----
+______________________________________________________________________
 
 ## Architecture
 
 <div data-drawio="-E5ZFSKfv5PkNl0bA4Zg" aria-label="UART Architecture"></div>
 
----
+______________________________________________________________________
 
 ## Sub-modules
 
-The UART controller module instantiates the [UART RX](uart_rx.md) module with the following generics:
+The UART controller module instantiates the [UART RX](uart_rx.md) module with the following
+generics:
 
 <div class="generics-table" markdown="1">
 
@@ -79,7 +82,8 @@ The UART controller module instantiates the [UART RX](uart_rx.md) module with th
 
 </div>
 
-The UART controller module instantiates the [UART TX](uart_tx.md) module with the following generics:
+The UART controller module instantiates the [UART TX](uart_tx.md) module with the following
+generics:
 
 <div class="generics-table" markdown="1">
 
@@ -90,56 +94,58 @@ The UART controller module instantiates the [UART TX](uart_tx.md) module with th
 
 </div>
 
----
+______________________________________________________________________
 
 ## About
 
 ### Protocol
 
-The implemented UART protocol is an ASCII-based protocol to access the internal registers of the FPGA.
-Commands are terminated by a mandatory carriage-return (CR, `\r`); an optional line-feed (LF, `\n`) following a command
-is ignored by the device. Read responses are ASCII text terminated by CR only.
+The implemented UART protocol is an ASCII-based protocol to access the internal registers of the
+FPGA. Commands are terminated by a mandatory carriage-return (CR, `\r`); an optional line-feed (LF,
+`\n`) following a command is ignored by the device. Read responses are ASCII text terminated by CR
+only.
 
 The following fields are defined:
 
-- `AA`: 8-bit address (two ASCII hex characters)
-- `DDDDDDDD`: 32-bit data (eight ASCII hex characters)
+* `AA`: 8-bit address (two ASCII hex characters)
+* `DDDDDDDD`: 32-bit data (eight ASCII hex characters)
 
 <div data-drawio="VKi6qo-epHpSir6CSSlx" aria-label="UART Protocol Diagram"></div>
 
 #### Read Mode
 
-The read mode allows reading a 32-bit value from a specified 8-bit register address. The device responds with the
-current register value.
+The read mode allows reading a 32-bit value from a specified 8-bit register address. The device
+responds with the current register value.
 
 **Command Format**:
 
-``` raw
+```raw
 R + AA + \r[\n]
 ```
 
-- `R`: literal ASCII 'R' (read command)
-- `AA`: two ASCII hex characters representing an 8-bit address (`0x00` .. `0xFF`)
-- `\r`: mandatory CR terminator (ASCII 0x0D)
-- `\n`: optional LF (ASCII 0x0A), if present it is ignored by the device
+* `R`: literal ASCII 'R' (read command)
+* `AA`: two ASCII hex characters representing an 8-bit address (`0x00` .. `0xFF`)
+* `\r`: mandatory CR terminator (ASCII 0x0D)
+* `\n`: optional LF (ASCII 0x0A), if present it is ignored by the device
 
 !!! warning
 
-    The bridge does not reject invalid hexadecimal characters. Any character outside `0` through `9` and `A` through `F`
-    is decoded as hexadecimal zero.
+    The bridge does not reject invalid hexadecimal characters. Any character outside `0` through `9`
+    and `A` through `F` is decoded as hexadecimal zero.
 
 **Response Format**:
 
-``` raw
+```raw
 DDDDDDDD + \r
 ```
 
-- `DDDDDDDD`: eight ASCII hex characters representing the 32-bit register value, MSB first (`0x00000000` .. `0xFFFFFFFF`)
-- `\r`: mandatory CR terminator
+* `DDDDDDDD`: eight ASCII hex characters representing the 32-bit register value, MSB first
+    (`0x00000000` .. `0xFFFFFFFF`)
+* `\r`: mandatory CR terminator
 
 **Examples**:
 
-``` none
+```none
 # Read address 0x1A
 Sent                   : R1A\r\n
 Bytes transmitted (hex): 0x52 0x31 0x41 0x0D 0x0A
@@ -147,7 +153,7 @@ Reply                  : 0F3C5555\r
 Bytes received    (hex): 0x30 0x46 0x33 0x43 0x35 0x35 0x35 0x35 0x0D
 ```
 
-``` none
+```none
 # Read address 0xFF
 Sent                   : RFF\r
 Bytes transmitted (hex): 0x52 0x46 0x46 0x0D
@@ -155,7 +161,7 @@ Reply                  : DEADBEEF\r
 Bytes received    (hex): 0x44 0x45 0x39 0x44 0x42 0x45 0x45 0x46 0x0D
 ```
 
----
+______________________________________________________________________
 
 #### Write Mode
 
@@ -164,15 +170,16 @@ The device does not send any acknowledgment response after a successful write op
 
 **Command Format**:
 
-``` raw
+```raw
 W + AA + DDDDDDDD + \r[\n]
 ```
 
-- `W`: literal ASCII 'W' (write command)
-- `AA`: two ASCII hex characters representing an 8-bit address (`0x00` .. `0xFF`)
-- `DDDDDDDD`: eight ASCII hex characters representing the 32-bit data value to write, MSB first (`0x00000000` .. `0xFFFFFFFF`)
-- `\r`: mandatory CR terminator (ASCII 0x0D)
-- `\n`: optional LF (ASCII 0x0A), if present it is ignored by the device
+* `W`: literal ASCII 'W' (write command)
+* `AA`: two ASCII hex characters representing an 8-bit address (`0x00` .. `0xFF`)
+* `DDDDDDDD`: eight ASCII hex characters representing the 32-bit data value to write, MSB first
+    (`0x00000000` .. `0xFFFFFFFF`)
+* `\r`: mandatory CR terminator (ASCII 0x0D)
+* `\n`: optional LF (ASCII 0x0A), if present it is ignored by the device
 
 **Response Format**:
 
@@ -180,19 +187,19 @@ No response is expected or generated by the device for write commands.
 
 !!! important
 
-    To verify that data was correctly written to the given address, perform a read-back operation using the read
-    command on the same register address.
+    To verify that data was correctly written to the given address, perform a read-back operation
+    using the read command on the same register address.
 
 **Example**:
 
-``` none
+```none
 # Write value 0x12345678 to address 0x1A
 Sent                   : W1A12345678\r\n
 Bytes transmitted (hex): 0x57 0x31 0x41 0x31 0x32 0x33 0x34 0x35 0x36 0x37 0x38 0x0D 0x0A
 Reply                  : (no reply expected)
 ```
 
-``` none
+```none
 # Write value 0x00000001 to address 0x01
 Sent                   : W0100000001\r
 Bytes transmitted (hex): 0x57 0x30 0x31 0x30 0x30 0x30 0x30 0x30 0x30 0x31 0x0D
@@ -201,15 +208,16 @@ Reply                  : (no reply expected)
 
 #### Special behavior
 
-Some transitions have special behavior: at every character received, the FSM checks if it is an `R` or `W` character.
-If detected, the FSM immediately abandons any ongoing operation and starts processing the new command.
+Some transitions have special behavior: at every character received, the FSM checks if it is an `R`
+or `W` character. If detected, the FSM immediately abandons any ongoing operation and starts
+processing the new command.
 
-This means that a new read or write command can interrupt and completely override a partially received command, even if
-the previous command was not yet complete.
+This means that a new read or write command can interrupt and completely override a partially
+received command, even if the previous command was not yet complete.
 
 **Example**: Interrupted Write Command
 
-``` none
+```none
 # Sending the following ASCII characters: W001R00\r
 #                                             ↑
 #                              Sudden change to read command,
@@ -221,7 +229,7 @@ Result     : Returns the data at address 0x00
              No write operation is performed
 ```
 
----
+______________________________________________________________________
 
 ### FSM
 
@@ -246,7 +254,7 @@ Where the following transitions are defined:
 | T9         | `M_AXIL_RVALID = 1` **AND** `M_AXIL_RREADY = '1'`           |
 | T11        | `tx_byte_count >= 5`                                        |
 
----
+______________________________________________________________________
 
 ### Data decoding
 
@@ -280,7 +288,7 @@ To do so, the signal `rx_byte_decoded` receives:
 | --------------- | ----------- | -------------- |
 | Default/Invalid | `0x00`      | No match found |
 
----
+______________________________________________________________________
 
 ### Data encoding
 
@@ -315,4 +323,4 @@ To do so, the signal `tx_byte_to_send_encoded` receives:
 | Carriage Return (CR) | `0x0D`      | `tx_byte_count = C_TX_DATA_BYTES` |
 | Default/Invalid      | `0x00`      | No match found                    |
 
----
+______________________________________________________________________

@@ -13,4 +13,5 @@ The following modules are included in the FPGA:
 | [SPI Master](../ip/spi/doc/spi_master.md)                               | Performs configurable full-duplex SPI transactions.                     |
 | [VGA Controller](../ip/vga/doc/vga_controller.md)                       | Generates VGA timing and one color output (1024x768@60Hz).              |
 
-See the [Top FPGA](../top_fpga/doc/top_fpga.md) module for a block diagram showing how these modules are connected.
+See the [Top FPGA](../top_fpga/doc/top_fpga.md) module for a block diagram showing how these modules
+are connected.

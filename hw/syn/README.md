@@ -1,7 +1,7 @@
 # Synthesis Folder
 
-This directory contains constraints, synthesis scripts, and results for the FPGA implementation of the design.
-Only uses the Vivado toolchain.
+This directory contains constraints, synthesis scripts, and results for the FPGA implementation of
+the design. Only uses the Vivado toolchain.
 
 | Path          | Purpose                                                       |
 | ------------- | ------------------------------------------------------------- |
@@ -11,6 +11,6 @@ Only uses the Vivado toolchain.
 
 To run synthesis, use the following command:
 
-``` bash
+```bash
 vivado -mode batch -nojournal -source hw/syn/scripts/run_synthesis.tcl
 ```

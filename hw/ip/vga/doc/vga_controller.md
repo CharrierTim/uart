@@ -1,14 +1,16 @@
 # VGA Controller
 
-VHDL Source: [vga_controller.vhd](https://github.com/CharrierTim/uart/blob/main/hw/ip/vga/rtl/vga_controller.vhd)
+VHDL Source:
+[vga_controller.vhd](https://github.com/CharrierTim/uart/blob/main/hw/ip/vga/rtl/vga_controller.vhd)
 
 ## Description
 
 The VGA Controller is a hardware module that generates timing signals for VGA video output.
 
-Only works for the [TE 4-1734682-2](https://www.te.com/en/product-4-1734682-2.html?RQPN=4-1734682-2) used on the Zedboard.
+Only works for the [TE 4-1734682-2](https://www.te.com/en/product-4-1734682-2.html?RQPN=4-1734682-2)
+used on the Zedboard.
 
----
+______________________________________________________________________
 
 ## Generics
 
@@ -27,7 +29,7 @@ Only works for the [TE 4-1734682-2](https://www.te.com/en/product-4-1734682-2.ht
 
 </div>
 
----
+______________________________________________________________________
 
 ## Inputs and Outputs
 
@@ -51,20 +53,21 @@ Only works for the [TE 4-1734682-2](https://www.te.com/en/product-4-1734682-2.ht
 
 </div>
 
-The input vector `I_MANUAL_COLORS` is coming from the `CLK_SYS` clock domain and must be resynchronized
-to the `CLK_VGA` clock domain.
+The input vector `I_MANUAL_COLORS` is coming from the `CLK_SYS` clock domain and must be
+resynchronized to the `CLK_VGA` clock domain.
 
----
+______________________________________________________________________
 
 ## Architecture
 
 <div data-drawio="ULCzbBcuHW_X1jjzLLpb" aria-label="VGA Controller Architecture"></div>
 
----
+______________________________________________________________________
 
 ## Sub-modules
 
-The VGA controller module instantiates the [olo_base_cc_status](https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_cc_status.md)
+The VGA controller module instantiates the
+[olo_base_cc_status](https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_cc_status.md)
 module with the following generics:
 
 <div class="generics-table" markdown="1">
@@ -76,4 +79,4 @@ module with the following generics:
 
 </div>
 
----
+______________________________________________________________________

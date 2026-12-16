@@ -4,21 +4,21 @@ Documentation for the UART Project targeting the Zedboard device.
 
 <div class="grid cards" markdown>
 
-- **[IPs](modules.md)**
+* **[IPs](modules.md)**
 
-    Explore the FPGA modules and their roles.
+  Explore the FPGA modules and their roles.
 
-- **[Registers](../ip/regblock/doc/regblock.md)**
+* **[Registers](../ip/regblock/doc/regblock.md)**
 
-    Find register addresses, fields, and descriptions.
+  Find register addresses, fields, and descriptions.
 
-- **[Setup and simulation](usage.md)**
+* **[Setup and simulation](usage.md)**
 
-    Install the tools and run the testbench.
+  Install the tools and run the testbench.
 
-- **[Protocol](../ip/uart/doc/uart_axi_lite_bridge.md#protocol)**
+* **[Protocol](../ip/uart/doc/uart_axi_lite_bridge.md#protocol)**
 
-    Learn how UART commands read and write registers.
+  Learn how UART commands read and write registers.
 
 </div>
 
@@ -27,16 +27,18 @@ Documentation for the UART Project targeting the Zedboard device.
 FPGA project for the Zedboard centered on a UART peripheral and an AXI-Lite register block to
 control IPs/peripherals (SPI, VGA, etc.)
 
-Control & status register (CSR) automation is done with [SystemRDL](https://github.com/systemrdl) and [PeakRDL-regblock-vhdl](https://peakrdl-regblock-vhdl.readthedocs.io/).
+Control & status register (CSR) automation is done with [SystemRDL](https://github.com/systemrdl)
+and [PeakRDL-regblock-vhdl](https://peakrdl-regblock-vhdl.readthedocs.io/).
 
-Most of the design is built from scratch, but some IPs are taken from the [Open Logic FPGA Standard Library](https://github.com/open-logic/open-logic).
+Most of the design is built from scratch, but some IPs are taken from the
+[Open Logic FPGA Standard Library](https://github.com/open-logic/open-logic).
 
-Verification uses the [`VUnit` framework](https://github.com/VUnit/vunit) with code coverage across open-source and
-commercial simulators:
+Verification uses the [`VUnit` framework](https://github.com/VUnit/vunit) with code coverage across
+open-source and commercial simulators:
 
-- [`nvc` simulator](https://github.com/nickg/nvc)
-- [`GHDL` simulator](https://github.com/ghdl/ghdl)
-- `QuestaSim`/`ModelSim` simulator
+* [`nvc` simulator](https://github.com/nickg/nvc)
+* [`GHDL` simulator](https://github.com/ghdl/ghdl)
+* `QuestaSim`/`ModelSim` simulator
 
 Synthesis and implementation are done with Vivado.
 
@@ -177,9 +179,9 @@ The FPGA defines the following inputs/outputs:
 
 ## Design architecture
 
-- [FPGA modules and their roles](modules.md)
+* [FPGA modules and their roles](modules.md)
 
 ## Testbench
 
-- [Testbench description](../dv/doc/testbench/tb_top_fpga.md)
-- [Testcases description](../dv/doc/testbench/testcases.md)
+* [Testbench description](../dv/doc/tb_top_fpga.md)
+* [Testcases description](../dv/doc/testcases.md)

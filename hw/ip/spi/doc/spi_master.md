@@ -1,10 +1,11 @@
 # SPI Master
 
-VHDL Source: [spi_master.vhd](https://github.com/CharrierTim/uart/blob/main/hw/ip/spi/rtl/spi_master.vhd)
+VHDL Source:
+[spi_master.vhd](https://github.com/CharrierTim/uart/blob/main/hw/ip/spi/rtl/spi_master.vhd)
 
 ## Description
 
----
+______________________________________________________________________
 
 ## Generics
 
@@ -20,7 +21,7 @@ VHDL Source: [spi_master.vhd](https://github.com/CharrierTim/uart/blob/main/hw/i
 
 </div>
 
----
+______________________________________________________________________
 
 ## Inputs and Outputs
 
@@ -40,7 +41,7 @@ VHDL Source: [spi_master.vhd](https://github.com/CharrierTim/uart/blob/main/hw/i
 
 </div>
 
----
+______________________________________________________________________
 
 ## Architecture
 
@@ -48,7 +49,8 @@ VHDL Source: [spi_master.vhd](https://github.com/CharrierTim/uart/blob/main/hw/i
 
 ### Configurations
 
-The SPI master supports all four standard SPI modes, determined by the Clock Polarity (CPOL) and Clock Phase (CPHA) settings:
+The SPI master supports all four standard SPI modes, determined by the Clock Polarity (CPOL) and
+Clock Phase (CPHA) settings:
 
 #### Mode 0: CPOL=0, CPHA=0
 
@@ -56,11 +58,11 @@ The SPI master supports all four standard SPI modes, determined by the Clock Pol
 
 In this mode:
 
-- Clock idles low
-- Data is output on the rising edge of SCLK
-- Input data is sampled on the falling edge of SCLK
+* Clock idles low
+* Data is output on the rising edge of SCLK
+* Input data is sampled on the falling edge of SCLK
 
----
+______________________________________________________________________
 
 #### Mode 1: CPOL=0, CPHA=1
 
@@ -68,11 +70,11 @@ In this mode:
 
 In this mode:
 
-- Clock idles low
-- Data is output on the falling edge of SCLK
-- Input data is sampled on the rising edge of SCLK
+* Clock idles low
+* Data is output on the falling edge of SCLK
+* Input data is sampled on the rising edge of SCLK
 
----
+______________________________________________________________________
 
 #### Mode 2: CPOL=1, CPHA=0
 
@@ -80,11 +82,11 @@ In this mode:
 
 In this mode:
 
-- Clock idles high
-- Data is output on the falling edge of SCLK
-- Input data is sampled on the rising edge of SCLK
+* Clock idles high
+* Data is output on the falling edge of SCLK
+* Input data is sampled on the rising edge of SCLK
 
----
+______________________________________________________________________
 
 #### Mode 3: CPOL=1, CPHA=1
 
@@ -92,18 +94,18 @@ In this mode:
 
 In this mode:
 
-- Clock idles high
-- Data is output on the rising edge of SCLK
-- Input data is sampled on the falling edge of SCLK
+* Clock idles high
+* Data is output on the rising edge of SCLK
+* Input data is sampled on the falling edge of SCLK
 
----
+______________________________________________________________________
 
 !!! note
 
-    "Output" refers to when data is driven onto the MOSI/MISO lines. "Sampled" refers to when data is captured/registered
-    from the input line.
+    "Output" refers to when data is driven onto the MOSI/MISO lines. "Sampled" refers to when data
+    is captured/registered from the input line.
 
----
+______________________________________________________________________
 
 ### FSM
 

@@ -6,9 +6,11 @@ Internal FPGA registers with read/write registers accessible via the UART.
 An UART-AXI4 Lite bridge is used to access these registers.
 
 Documentation partially generated from the RDL file using the
-[`generate_regblock.py`](https://github.com/CharrierTim/uart/blob/main/tools/peakrdl/script/generate_regblock.py) script.
-The source description is [`regblock.rdl`](https://github.com/CharrierTim/uart/blob/main/hw/ip/regblock/data/regblock.rdl),
-and generated VHDL is placed in [`hw/ip/regblock/rtl`](https://github.com/CharrierTim/uart/tree/main/hw/ip/regblock/rtl).
+[`generate_regblock.py`](https://github.com/CharrierTim/uart/blob/main/tools/peakrdl/script/generate_regblock.py)
+script. The source description is
+[`regblock.rdl`](https://github.com/CharrierTim/uart/blob/main/hw/ip/regblock/data/regblock.rdl),
+and generated VHDL is placed in
+[`hw/ip/regblock/rtl`](https://github.com/CharrierTim/uart/tree/main/hw/ip/regblock/rtl).
 
 ## Summary
 
@@ -32,13 +34,11 @@ and generated VHDL is placed in [`hw/ip/regblock/rtl`](https://github.com/Charri
 
 Register indicating the git hash of the repository at the time of bitstream generation.
 
-- Offset: `0x00`
-- Reset default: `-`
-- Reset mask: `-`
+* Offset: `0x00`
+* Reset default: `-`
+* Reset mask: `-`
 
 ### Fields
-
-<!-- markdownlint-disable -->
 
 <script type="WaveDrom">
 {"reg": [{"name": "hash", "bits": 32, "attr": ["ro"], "rotate": 0}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
@@ -52,21 +52,17 @@ Register indicating the git hash of the repository at the time of bitstream gene
 
 </div>
 
-<!-- markdownlint-enable -->
-
 ## git_status register
 
-Register indicating the git status of the repository at the time of bitstream generation.
-If the value is 1, there were uncommitted changes in the repository (dirty), while if the value is 0,
-there were no uncommitted changes (clean).
+Register indicating the git status of the repository at the time of bitstream generation. If the
+value is 1, there were uncommitted changes in the repository (dirty), while if the value is 0, there
+were no uncommitted changes (clean).
 
-- Offset: `0x04`
-- Reset default: `-`
-- Reset mask: `0b0000_0000_0000_0000_0000_0000_0000_000-`
+* Offset: `0x04`
+* Reset default: `-`
+* Reset mask: `0b0000_0000_0000_0000_0000_0000_0000_000-`
 
 ### Fields
-
-<!-- markdownlint-disable -->
 
 <script type="WaveDrom">
 {"reg": [{"name": "status", "bits": 1, "attr": ["ro"], "rotate": -90}, {"bits": 31}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
@@ -81,19 +77,15 @@ there were no uncommitted changes (clean).
 
 </div>
 
-<!-- markdownlint-enable -->
-
 ## fpga_id register
 
 Register indicating the FPGA identification information.
 
-- Offset: `0x08`
-- Reset default: `-`
-- Reset mask: `-`
+* Offset: `0x08`
+* Reset default: `-`
+* Reset mask: `-`
 
 ### Fields
-
-<!-- markdownlint-disable -->
 
 <script type="WaveDrom">
 {"reg": [{"name": "id", "bits": 32, "attr": ["ro"], "rotate": 0}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
@@ -107,19 +99,15 @@ Register indicating the FPGA identification information.
 
 </div>
 
-<!-- markdownlint-enable -->
-
 ## spi_tx_control register
 
 Register used to send data over SPI. Writing to this register starts the SPI transaction.
 
-- Offset: `0x0C`
-- Reset default: `0x0`
-- Reset mask: `0x1FF`
+* Offset: `0x0C`
+* Reset default: `0x0`
+* Reset mask: `0x1FF`
 
 ### Fields
-
-<!-- markdownlint-disable -->
 
 <script type="WaveDrom">
 {"reg": [{"name": "tx_data", "bits": 8, "attr": ["rw"], "rotate": 0}, {"name": "tx_data_valid", "bits": 1, "attr": ["rw"], "rotate": -90}, {"bits": 23}], "config": {"lanes": 1, "fontsize": 10, "vspace": 150}}
@@ -135,19 +123,15 @@ Register used to send data over SPI. Writing to this register starts the SPI tra
 
 </div>
 
-<!-- markdownlint-enable -->
-
 ## spi_rx_data register
 
 Register used to receive data over SPI.
 
-- Offset: `0x10`
-- Reset default: `0x0`
-- Reset mask: `0xFF`
+* Offset: `0x10`
+* Reset default: `0x0`
+* Reset mask: `0xFF`
 
 ### Fields
-
-<!-- markdownlint-disable -->
 
 <script type="WaveDrom">
 {"reg": [{"name": "rx_data", "bits": 8, "attr": ["ro"], "rotate": 0}, {"bits": 24}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
@@ -162,20 +146,16 @@ Register used to receive data over SPI.
 
 </div>
 
-<!-- markdownlint-enable -->
-
 ## vga_color_control register
 
 Register used to set the VGA output color.
 The color is specified in RGB format, with 4 bits for each channel (red, green, blue).
 
-- Offset: `0x14`
-- Reset default: `0xF0`
-- Reset mask: `0xFFF`
+* Offset: `0x14`
+* Reset default: `0xF0`
+* Reset mask: `0xFFF`
 
 ### Fields
-
-<!-- markdownlint-disable -->
 
 <script type="WaveDrom">
 {"reg": [{"name": "blue", "bits": 4, "attr": ["rw"], "rotate": 0}, {"name": "green", "bits": 4, "attr": ["rw"], "rotate": 0}, {"name": "red", "bits": 4, "attr": ["rw"], "rotate": 0}, {"bits": 20}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
@@ -186,27 +166,23 @@ The color is specified in RGB format, with 4 bits for each channel (red, green, 
 | Bits  | Type  | Reset | Name  | Description                     |
 | :---: | :---: | :---: | :---- | :------------------------------ |
 | 31:12 |       |       |       | Reserved                        |
-| 11:8  |  rw   | `0x0` | red   | Red   channel intensity (0-15). |
+| 11:8  |  rw   | `0x0` | red   | Red channel intensity (0-15).   |
 |  7:4  |  rw   | `0xF` | green | Green channel intensity (0-15). |
-|  3:0  |  rw   | `0x0` | blue  | Blue  channel intensity (0-15). |
+|  3:0  |  rw   | `0x0` | blue  | Blue channel intensity (0-15).  |
 
 </div>
-
-<!-- markdownlint-enable -->
 
 ## ios_status register
 
 Register used to read the status of the input switches or leds.
 
-- Bits 0-7 correspond to switches 0-7, respectively.
-- Bit    8 indicates if the device is in reset (1) or not (0).
-- Offset: `0x18`
-- Reset default: `0x0`
-- Reset mask: `0x1FF`
+* Bits 0-7 correspond to switches 0-7, respectively.
+* Bit 8 indicates if the device is in reset (1) or not (0).
+* Offset: `0x18`
+* Reset default: `0x0`
+* Reset mask: `0x1FF`
 
 ### Fields
-
-<!-- markdownlint-disable -->
 
 <script type="WaveDrom">
 {"reg": [{"name": "switch_0", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "switch_1", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "switch_2", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "switch_3", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "switch_4", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "switch_5", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "switch_6", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "switch_7", "bits": 1, "attr": ["ro"], "rotate": -90}, {"name": "reset_status", "bits": 1, "attr": ["ro"], "rotate": -90}, {"bits": 23}], "config": {"lanes": 1, "fontsize": 10, "vspace": 140}}
@@ -229,19 +205,15 @@ Register used to read the status of the input switches or leds.
 
 </div>
 
-<!-- markdownlint-enable -->
-
 ## bad_address_counter register
 
 Register used to count the number of bad address accesses.
 
-- Offset: `0x1C`
-- Reset default: `0x0`
-- Reset mask: `0xFFFFFFFF`
+* Offset: `0x1C`
+* Reset default: `0x0`
+* Reset mask: `0xFFFFFFFF`
 
 ### Fields
-
-<!-- markdownlint-disable -->
 
 <script type="WaveDrom">
 {"reg": [{"name": "count", "bits": 32, "attr": ["ro"], "rotate": 0}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
@@ -255,19 +227,15 @@ Register used to count the number of bad address accesses.
 
 </div>
 
-<!-- markdownlint-enable -->
-
 ## bad_address_reset_config register
 
 Register used to configure the bad address reset behavior.
 
-- Offset: `0x20`
-- Reset default: `0x14`
-- Reset mask: `0x1FF`
+* Offset: `0x20`
+* Reset default: `0x14`
+* Reset mask: `0x1FF`
 
 ### Fields
-
-<!-- markdownlint-disable -->
 
 <script type="WaveDrom">
 {"reg": [{"name": "max_bad_address_count", "bits": 8, "attr": ["rw"]}, {"name": "bad_address_rst_req_en", "bits": 1, "attr": ["rw"], "rotate": -90}, {"bits": 23}], "config": {"lanes": 1, "fontsize": 10, "vspace": 160}}
@@ -283,14 +251,14 @@ Register used to configure the bad address reset behavior.
 
 </div>
 
-<!-- markdownlint-enable -->
-
 #### bad_address_reset_config.bad_address_rst_req_en
 
 Configure a reset generation when the bad address counter exceeds the maximum allowed value:
 
-- 0: Disable the reset generation when `bad_address_counter.count > bad_address_reset_config.max_bad_address_count`.
-- 1: Enable the reset generation when `bad_address_counter.count > bad_address_reset_config.max_bad_address_count`.
+* 0: Disable the reset generation when
+    `bad_address_counter.count > bad_address_reset_config.max_bad_address_count`.
+* 1: Enable the reset generation when
+    `bad_address_counter.count > bad_address_reset_config.max_bad_address_count`.
 
 #### bad_address_reset_config.max_bad_address_count
 
@@ -304,13 +272,11 @@ Range: `0d0` to `0d255` (`0x00` to `0xFF`)
 
 Register used to count the number of UART start bit errors.
 
-- Offset: `0x24`
-- Reset default: `0x0`
-- Reset mask: `0xFFFFFFFF`
+* Offset: `0x24`
+* Reset default: `0x0`
+* Reset mask: `0xFFFFFFFF`
 
 ### Fields
-
-<!-- markdownlint-disable -->
 
 <script type="WaveDrom">
 {"reg": [{"name": "count", "bits": 32, "attr": ["ro"], "rotate": 0}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
@@ -324,19 +290,15 @@ Register used to count the number of UART start bit errors.
 
 </div>
 
-<!-- markdownlint-enable -->
-
 ## uart_stop_bit_error_counter register
 
 Register used to count the number of UART stop bit errors.
 
-- Offset: `0x28`
-- Reset default: `0x0`
-- Reset mask: `0xFFFFFFFF`
+* Offset: `0x28`
+* Reset default: `0x0`
+* Reset mask: `0xFFFFFFFF`
 
 ### Fields
-
-<!-- markdownlint-disable -->
 
 <script type="WaveDrom">
 {"reg": [{"name": "count", "bits": 32, "attr": ["ro"], "rotate": 0}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
@@ -350,19 +312,15 @@ Register used to count the number of UART stop bit errors.
 
 </div>
 
-<!-- markdownlint-enable -->
-
 ## test_register_1 register
 
 Register used to test a 32-bit read/write register with all bits used for data.
 
-- Offset: `0xF8`
-- Reset default: `0x0`
-- Reset mask: `0xFFFFFFFF`
+* Offset: `0xF8`
+* Reset default: `0x0`
+* Reset mask: `0xFFFFFFFF`
 
 ### Fields
-
-<!-- markdownlint-disable -->
 
 <script type="WaveDrom">
 {"reg": [{"name": "test_bits", "bits": 32, "attr": ["rw"], "rotate": 0}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
@@ -375,20 +333,16 @@ Register used to test a 32-bit read/write register with all bits used for data.
 | 31:0  |  rw   | `0x0` | test_bits | Test bits   |
 
 </div>
-
-<!-- markdownlint-enable -->
 
 ## test_register_2 register
 
 Register used to test a 32-bit read/write register with all bits used for data.
 
-- Offset: `0xFC`
-- Reset default: `0x0`
-- Reset mask: `0xFFFFFFFF`
+* Offset: `0xFC`
+* Reset default: `0x0`
+* Reset mask: `0xFFFFFFFF`
 
 ### Fields
-
-<!-- markdownlint-disable -->
 
 <script type="WaveDrom">
 {"reg": [{"name": "test_bits", "bits": 32, "attr": ["rw"], "rotate": 0}], "config": {"lanes": 1, "fontsize": 10, "vspace": 80}}
@@ -401,5 +355,3 @@ Register used to test a 32-bit read/write register with all bits used for data.
 | 31:0  |  rw   | `0x0` | test_bits | Test bits   |
 
 </div>
-
-<!-- markdownlint-enable -->

@@ -4,13 +4,13 @@ VHDL Source: [uart_rx.vhd](https://github.com/CharrierTim/uart/blob/main/hw/ip/u
 
 ## Description
 
-The UART RX module implements a asynchronous UART receiver that samples and deserializes incoming data bits
-from a input line (`PAD_I_UART_RX`).
-The receiver uses oversampling, digital filtering, and majority voting to reduce noise and improve reliability.
+The UART RX module implements a asynchronous UART receiver that samples and deserializes incoming
+data bits from a input line (`PAD_I_UART_RX`). The receiver uses oversampling, digital filtering,
+and majority voting to reduce noise and improve reliability.
 
 It supports configurable baud rates and sampling rates.
 
----
+______________________________________________________________________
 
 ## Generics
 
@@ -24,7 +24,7 @@ It supports configurable baud rates and sampling rates.
 
 </div>
 
----
+______________________________________________________________________
 
 ## Inputs and Outputs
 
@@ -42,44 +42,47 @@ It supports configurable baud rates and sampling rates.
 
 </div>
 
----
+______________________________________________________________________
 
 ## Architecture
 
-The UART receiver must synchronize to incoming data, sample at the correct time, handle noise, and detect framing errors.
-The receiver uses oversampling, digital filtering, and majority voting to ensure reliable data reception.
+The UART receiver must synchronize to incoming data, sample at the correct time, handle noise, and
+detect framing errors. The receiver uses oversampling, digital filtering, and majority voting to
+ensure reliable data reception.
 
 <div data-drawio="L0lqgZXAphWbrjn1btXR" aria-label="UART RX Architecture"></div>
 
 ### Oversampling Clock
 
-The receiver generates an internal sampling clock that runs at a multiple of the baud rate (configured by `G_SAMPLING_RATE`,
-typically 16).
+The receiver generates an internal sampling clock that runs at a multiple of the baud rate
+(configured by `G_SAMPLING_RATE`, typically 16).
 
-The oversampling clock divider generates a tick (`rx_baud_tick`) at the oversampling rate. For example, with
-16× oversampling and 115200 baud:
+The oversampling clock divider generates a tick (`rx_baud_tick`) at the oversampling rate. For
+example, with 16× oversampling and 115200 baud:
 
 $$
-f_{oversample} = 115200 \times 16 = 1.8432\mathrm{ MHz}
+f\_{oversample} = 115200 \\times 16 = 1.8432\\mathrm{ MHz}
 $$
 
-The clock divider is enabled during active reception and reset during idle to ensure proper synchronization with
-incoming data.
+The clock divider is enabled during active reception and reset during idle to ensure proper
+synchronization with incoming data.
 
 !!! note
 
-    The oversampling rate is configurable via the `G_SAMPLING_RATE` generic. A higher rate provides better noise
-    immunity but requires a faster system clock.
+    The oversampling rate is configurable via the `G_SAMPLING_RATE` generic. A higher rate provides
+    better noise immunity but requires a faster system clock.
 
 ### Input Synchronization and Filtering
 
-The asynchronous UART RX input must be properly synchronized to prevent metastability and filtered to remove noise.
+The asynchronous UART RX input must be properly synchronized to prevent metastability and filtered
+to remove noise.
 
 #### Synchronization Chain
 
-A 4-stage shift register processes the incoming signal. The filter examines three overlapping synchronized samples:
+A 4-stage shift register processes the incoming signal. The filter examines three overlapping
+synchronized samples:
 
-``` none
+```none
 I_UART_RX → [Stage 0] → [Stage 1] → [Stage 2] → [Stage 3] → i_uart_rx_filtered
                                      └──── filter bits 3:1 ────┘
 ```
@@ -94,31 +97,32 @@ The filter uses a three-sample unanimity filter on the last 3 stages:
 | `111`                    | `1`                 | All ones → output high |
 | Other patterns           | Keep previous value | Insufficient agreement |
 
-The filtered value changes only after bits 3:1 contain three consecutive equal samples. Other patterns retain the
-previous filtered value.
+The filtered value changes only after bits 3:1 contain three consecutive equal samples. Other
+patterns retain the previous filtered value.
 
 #### Edge Detection
 
 A delayed version of the filtered signal (`i_uart_rx_filtered_d1`) is maintained to detect edges:
 
-- **Falling edge** (`1` → `0`): Indicates start bit detection
-- **Rising edge** (`0` → `1`): Used for stop bit validation
+* **Falling edge** (`1` → `0`): Indicates start bit detection
+* **Rising edge** (`0` → `1`): Used for stop bit validation
 
 ### Oversampling and Bit Timing
 
-Each UART bit period is divided into multiple sampling intervals. With 16× oversampling, each bit period contains 16 ticks.
+Each UART bit period is divided into multiple sampling intervals. With 16× oversampling, each bit
+period contains 16 ticks.
 
 #### Tick Counting
 
 The `oversampling_counter` counter tracks the position within the current bit period:
 
-- Increments on each `rx_baud_tick`
-- Resets to 0 after reaching `C_OVERSAMPLE_MAX` (15 for 16× oversampling)
-- When it wraps, one complete bit period has elapsed
+* Increments on each `rx_baud_tick`
+* Resets to 0 after reaching `C_OVERSAMPLE_MAX` (15 for 16× oversampling)
+* When it wraps, one complete bit period has elapsed
 
 #### Visual Timing Diagram
 
-``` none
+```none
 Idle/Previous Bit                           Current Data Bit                           Next Bit
      (High)                                     (Low)                                   (High)
 ________________                                                                 __________________
@@ -140,7 +144,7 @@ Legend:
 The mid-bit sample point is calculated as:
 
 $$
-\mathrm{mid bit} = \frac{\mathrm{G}\_\mathrm{SAMPLING}\_\mathrm{RATE}}{2}
+\\mathrm{mid bit} = \\frac{\\mathrm{G}\_\\mathrm{SAMPLING}\_\\mathrm{RATE}}{2}
 $$
 
 With the default 16x oversampling rate, the sample point is tick 8.
@@ -157,7 +161,7 @@ The `next_o_byte` register accumulates the incoming data bits.
 
 Data is received **MSB first** (UART standard). Each new bit is shifted in from the left:
 
-``` vhdl
+```vhdl
 next_o_byte <= uart_rx_sampled_bit & next_o_byte(7 downto 1);
 ```
 
@@ -165,7 +169,7 @@ next_o_byte <= uart_rx_sampled_bit & next_o_byte(7 downto 1);
 
 Receiving byte `0x5A` (`0b01011010`):
 
-``` none
+```none
 Initial:      next_o_byte = xxxxxxxx
 Bit 0 (D0=0): next_o_byte = 0xxxxxxx  (shift in 0)
 Bit 1 (D1=1): next_o_byte = 10xxxxxx  (shift in 1)
@@ -182,19 +186,20 @@ The byte is complete after 8 bits and ready to be latched to the output if the s
 
 ### Error Recovery Mechanism
 
-When an invalid start bit is detected, the module enters an error recovery state to prevent false triggering on
-glitches or noise.
+When an invalid start bit is detected, the module enters an error recovery state to prevent false
+triggering on glitches or noise.
 
 The module then waits for the following time before going back to idle and accept new RX requests:
 
 $$
-\mathrm{RECOVERY}\_\mathrm{PERIOD} = \mathrm{G}\_\mathrm{SAMPLING}\_\mathrm{RATE} \times
-(\mathrm{O}\_\mathrm{BYTE}'\mathrm{length} + 1)
+\\mathrm{RECOVERY}\_\\mathrm{PERIOD} = \\mathrm{G}\_\\mathrm{SAMPLING}\_\\mathrm{RATE} \\times
+(\\mathrm{O}\_\\mathrm{BYTE}'\\mathrm{length} + 1)
 $$
 
-This represents the time for almost one complete UART frame (data bits + stop bit) at the configured baud rate.
+This represents the time for almost one complete UART frame (data bits + stop bit) at the configured
+baud rate.
 
----
+______________________________________________________________________
 
 ### FSM
 
@@ -219,6 +224,6 @@ Where the following transitions are defined:
 
 !!! note
 
-    **Early Stop Bit Exit for Burst Support**
-    The module exits the stop bit at **3/4 of the bit period** (tick 12 of 16) after validation at mid-point
-    (tick 8). This enables zero-gap back-to-back frame reception for burst transmissions.
+    **Early Stop Bit Exit for Burst Support** The module exits the stop bit at
+    **3/4 of the bit period** (tick 12 of 16) after validation at mid-point (tick 8). This enables
+    zero-gap back-to-back frame reception for burst transmissions.

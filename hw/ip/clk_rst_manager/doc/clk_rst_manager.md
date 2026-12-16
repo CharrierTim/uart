@@ -1,17 +1,18 @@
 # Clock and Reset Manager
 
-VHDL Source: [clk_rst_manager.vhd](https://github.com/CharrierTim/uart/blob/main/hw/ip/clk_rst_manager/rtl/clk_rst_manager.vhd)
+VHDL Source:
+[clk_rst_manager.vhd](https://github.com/CharrierTim/uart/blob/main/hw/ip/clk_rst_manager/rtl/clk_rst_manager.vhd)
 
 ## Description
 
-The clock and reset manager generates the internal system and VGA clock domains from the external FPGA clock.
-It also generates an active-high reset for each clock domain.
+The clock and reset manager generates the internal system and VGA clock domains from the external
+FPGA clock. It also generates an active-high reset for each clock domain.
 
 A reset is requested when either condition is true:
 
-- `PAD_I_ARST_P` is asserted.
-- The PLL lock output is de-asserted.
-- If `I_BAD_ADDRESS_RST_REQ_EN` is asserted and the bad address
+* `PAD_I_ARST_P` is asserted.
+* The PLL lock output is de-asserted.
+* If `I_BAD_ADDRESS_RST_REQ_EN` is asserted and the bad address
   counter (`I_BAD_ADDRESS_COUNTER`) exceeds the maximum allowed value (`I_MAX_BAD_ADDRESS_COUNT`).
 
 ## Clocking Configuration
@@ -61,7 +62,7 @@ The FPGA uses a PLL (`clk_wiz_0`) to generate internal clocks from the input clo
     </tbody>
 </table>
 
----
+______________________________________________________________________
 
 ## Generics
 
@@ -77,7 +78,7 @@ The FPGA uses a PLL (`clk_wiz_0`) to generate internal clocks from the input clo
 
 </div>
 
----
+______________________________________________________________________
 
 ## Inputs and Outputs
 
@@ -97,20 +98,23 @@ The FPGA uses a PLL (`clk_wiz_0`) to generate internal clocks from the input clo
 
 </div>
 
----
+______________________________________________________________________
 
 ## Architecture
 
 <div data-drawio="wN1OFyb_n8awBQxDj4l6" aria-label="Clock-reset-manager Architecture"></div>
 
----
+______________________________________________________________________
 
 ### Sub-modules
 
-The FPGA instantiates the [`clk_wiz_0`](https://docs.amd.com/r/en-US/pg065-clk-wiz/Clocking-Wizard-v6.0-LogiCORE-IP-Product-Guide)
-wired to generate the internal system and VGA clocks from the external clock. The PLL is reset by asserting `PAD_I_ARST_P`.
+The FPGA instantiates the
+[`clk_wiz_0`](https://docs.amd.com/r/en-US/pg065-clk-wiz/Clocking-Wizard-v6.0-LogiCORE-IP-Product-Guide)
+wired to generate the internal system and VGA clocks from the external clock. The PLL is reset by
+asserting `PAD_I_ARST_P`.
 
-The FPGA instantiates the [`olo_base_reset_gen`](https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_reset_gen.md)
+The FPGA instantiates the
+[`olo_base_reset_gen`](https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_reset_gen.md)
 module with the following generics for the system clock domain reset:
 
 <div class="generics-table" markdown="1">
@@ -124,7 +128,8 @@ module with the following generics for the system clock domain reset:
 
 </div>
 
-The FPGA instantiates the [`olo_base_reset_gen`](https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_reset_gen.md)
+The FPGA instantiates the
+[`olo_base_reset_gen`](https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_reset_gen.md)
 module with the following generics for the VGA clock domain reset:
 
 <div class="generics-table" markdown="1">
@@ -138,4 +143,4 @@ module with the following generics for the VGA clock domain reset:
 
 </div>
 
----
+______________________________________________________________________

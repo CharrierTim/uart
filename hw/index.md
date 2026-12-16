@@ -1,2 +1,1 @@
-
---8<-- "doc/index.md" <!-- markdownlint-disable -->
+--8\<-- "doc/index.md"

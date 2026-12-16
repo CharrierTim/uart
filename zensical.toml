@@ -33,8 +33,8 @@ nav = [
     { VGA = [{ "VGA Controller" = "ip/vga/doc/vga_controller.md" }] },
   ] },
   { Verification = [
-    { "FPGA testbench" = "dv/doc/testbench/tb_top_fpga.md" },
-    { "Test cases" = "dv/doc/testbench/testcases.md" },
+    { "FPGA testbench" = "dv/doc/tb_top_fpga.md" },
+    { "Test cases" = "dv/doc/testcases.md" },
   ] },
 ]
 
