@@ -929,7 +929,6 @@ class JanusHDL(Simulator):
             for lib in self.COVERAGE_LIBS_TO_EXCLUDE:
                 jhdl_sim_flags.extend(["--coverage-exclude", lib])
 
-        jhdl_sim_flags.extend(["--profile", "--profile-top", "40"])
         self.vu.set_compile_option(name="janushdl.a_flags", value=jhdl_a_flags)
         self.vu.set_sim_option(name="janushdl.sim_flags", value=jhdl_sim_flags, overwrite=False)
 
