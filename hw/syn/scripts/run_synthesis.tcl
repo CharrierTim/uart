@@ -117,16 +117,16 @@ source $VENDOR_DIR/open-logic/tools/vivado/import_sources.tcl
 ## =====================================================================================================================
 
 set VHDL_SOURCES [list \
-    [list lib_rtl "$IP_DIR/clk_rst_manager/rtl/clk_rst_manager.vhd"  2008] \
-    [list lib_rtl "$IP_DIR/regblock/rtl/reg_utils.vhd"               2008] \
-    [list lib_rtl "$IP_DIR/regblock/rtl/regblock_pkg.vhd"            2008] \
-    [list lib_rtl "$IP_DIR/regblock/rtl/regblock.vhd"                 2008] \
-    [list lib_rtl "$IP_DIR/vga/rtl/vga_controller.vhd"                2008] \
-    [list lib_rtl "$IP_DIR/uart/rtl/uart_rx.vhd"                      2008] \
-    [list lib_rtl "$IP_DIR/uart/rtl/uart_tx.vhd"                      2008] \
-    [list lib_rtl "$IP_DIR/uart/rtl/uart_axi_lite_bridge.vhd"         2008] \
-    [list lib_rtl "$IP_DIR/spi/rtl/spi_master.vhd"                    2008] \
-    [list lib_rtl "$TOP_DIR/rtl/top_fpga.vhd"                         2008] \
+    [list lib_rtl "$IP_DIR/clk_rst_manager/rtl/clk_rst_manager.vhd" 2008] \
+    [list lib_rtl "$IP_DIR/regblock/rtl/reg_utils.vhd"              2008] \
+    [list lib_rtl "$IP_DIR/regblock/rtl/regblock_pkg.vhd"           2008] \
+    [list lib_rtl "$IP_DIR/regblock/rtl/regblock.vhd"               2008] \
+    [list lib_rtl "$IP_DIR/vga/rtl/vga_controller.vhd"              2008] \
+    [list lib_rtl "$IP_DIR/uart/rtl/uart_rx.vhd"                    2008] \
+    [list lib_rtl "$IP_DIR/uart/rtl/uart_tx.vhd"                    2008] \
+    [list lib_rtl "$IP_DIR/uart/rtl/uart_axi_lite_bridge.vhd"       2008] \
+    [list lib_rtl "$IP_DIR/spi/rtl/spi_master.vhd"                  2008] \
+    [list lib_rtl "$TOP_DIR/rtl/top_fpga.vhd"                       2008] \
 ]
 
 foreach source $VHDL_SOURCES {
