@@ -6,9 +6,11 @@ on:
       - dev
     paths:
       - "**/*.md"
+      - ".github/workflows/md-check.yml"
   pull_request:
     paths:
       - "**/*.md"
+      - ".github/workflows/md-check.yml"
 
 jobs:
   linting:
