@@ -5,16 +5,14 @@ on:
       - main
       - dev
     paths:
-      - "sources/**/*.vhd"
-      - "bench/**"
+      - "hw/**"
       - "pyproject.toml"
       - ".github/actions/simulation/**"
       - ".github/actions/setup-environment/**"
       - ".github/workflows/simulations.yml"
   pull_request:
     paths:
-      - "sources/**/*.vhd"
-      - "bench/**"
+      - "hw/**"
       - "pyproject.toml"
       - ".github/actions/simulation/**"
       - ".github/actions/setup-environment/**"
@@ -26,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        simulator: [ghdl, nvc]
+        simulator: [ghdl, nvc, jhdl]
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7

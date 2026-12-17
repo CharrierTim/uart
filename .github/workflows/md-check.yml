@@ -1,0 +1,8 @@
+name: md-check
+
+jobs:
+  rumdl-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: rvben/rumdl@v0

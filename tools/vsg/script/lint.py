@@ -56,11 +56,11 @@ VSG_REPORT: Path = THIS_DIR.parent / "report" / "vsg_vhdl.xml"
 
 NOT_LINTED: list[str] = []
 NOT_LINTED_DIR: list[Path] = [
-    PRJ_ROOT / "sources" / "regblock",
-    PRJ_ROOT / "cores",
+    PRJ_ROOT / "hw" / "ip" / "regblock" / "rtl",
+    PRJ_ROOT / "hw" / "vendor",
     PRJ_ROOT / ".venv",
     PRJ_ROOT / "vunit_out",
-    PRJ_ROOT / "bench" / "models" / "spi",
+    PRJ_ROOT / "hw" / "dv" / "models" / "spi",
 ]
 
 ## =====================================================================================================================

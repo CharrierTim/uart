@@ -1,0 +1,298 @@
+// =====================================================================================================================
+//  MIT License
+//
+//  Copyright (c) 2026 Timothee Charrier
+//
+//  Permission is hereby granted, free of charge, to any person obtaining a copy
+//  of this software and associated documentation files (the "Software"), to deal
+//  in the Software without restriction, including without limitation the rights
+//  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+//  copies of the Software, and to permit persons to whom the Software is
+//  furnished to do so, subject to the following conditions:
+//
+//  The above copyright notice and this permission notice shall be included in all
+//  copies or substantial portions of the Software.
+//
+//  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+//  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+//  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+//  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+//  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+//  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+//  SOFTWARE.
+// =====================================================================================================================
+// @project uart
+// @file    regblock.rdl
+// @version 1.1
+// @brief   RDL description of the control and status registers (CSR) accessible on the AXI4 Lite bus.
+// @author  Timothee Charrier
+// =====================================================================================================================
+// REVISION HISTORY
+//
+// Version  Date        Author              Description
+// -------  ----------  ------------------  ----------------------------------------------------------------------------
+// 1.0      16/05/2026  Timothee Charrier   Initial release
+// 1.1      27/09/2026  Timothee Charrier   Added bad address reset configuration register and update `ios_status`
+//                                          register. Also update some descriptions and documentation.
+// =====================================================================================================================
+
+addrmap regblock {
+    name = "SOC Control and Status Registers (CSR)";
+    desc = "Registers accessible on the AXI4 Lite bus providing control and status functionality.";
+
+    reg {
+        name = "Git Hash";
+        desc = "Register indicating the git hash of the repository at the time of bitstream generation.";
+
+        default sw = r;
+        default hw = w;
+
+        field {
+            desc = "Git hash value when the bitstream was generated.";
+        } hash[31:0];
+    } git_hash @ 0x00;
+
+    reg {
+        name = "Git Status";
+        desc = "
+        Register indicating the git status of the repository at the time of bitstream generation.
+        If the value is 1, there were uncommitted changes in the repository (dirty), while if the value is 0,
+        there were no uncommitted changes (clean).
+        ";
+
+        default sw = r;
+        default hw = w;
+
+        field {
+            desc = "
+            Git status value:
+                - 0: Clean (no uncommitted changes)
+                - 1: Dirty (uncommitted changes)
+                ";
+        } status[0:0];
+    } git_status @ 0x04;
+
+    reg {
+        name = "FPGA Identification";
+        desc = "Register indicating the FPGA identification information.";
+
+        default sw = r;
+        default hw = w;
+
+        field {
+            desc = "FPGA ID value.";
+        } id[31:0];
+    } fpga_id @ 0x08;
+
+    reg {
+        name = "SPI TX Control";
+        desc = "Register used to send data over SPI. Write 1 to tx_data_valid (bit 8) to request a transfer.";
+
+        default sw = rw;
+        default hw = r;
+
+        field {
+            desc = "TX data to be sent.";
+            reset = 0;
+        } tx_data[7:0];
+
+        field {
+            desc = "SPI transaction valid signal. Asserts for one cycle when written 1
+            and then clears back to 0 on the next cycle.";
+            reset = 0;
+            singlepulse;
+        } tx_data_valid[8:8];
+    } spi_tx_control @ 0x0C;
+
+    reg {
+        name = "SPI RX Data";
+        desc = "Register used to receive data over SPI.";
+
+        default sw = r;
+        default hw = w;
+
+        field {
+            desc = "RX data received over SPI.";
+            reset = 0;
+        } rx_data[7:0];
+    } spi_rx_data @ 0x10;
+
+    reg {
+        name = "VGA Color Control";
+        desc = "
+        Register used to set the VGA output color.
+        The color is specified in RGB format, with 4 bits for each channel (red, green, blue).
+        ";
+
+        default sw = rw;
+        default hw = r;
+
+        field {
+            desc = "Red channel intensity (0-15).";
+            reset = 0;
+        } red[11:8];
+
+        field {
+            desc = "Green channel intensity (0-15).";
+            reset = 15;
+        } green[7:4];
+
+        field {
+            desc = "Blue channel intensity (0-15).";
+            reset = 0;
+        } blue[3:0];
+    } vga_color_control @ 0x14;
+
+    reg {
+        name = "Switches and LEDs Status";
+        desc = "
+        Register used to read the input switches and reset status.
+            - Bits 0-7 correspond to switches 0-7, respectively.
+            - Bit 8 is 0 during reset and becomes 1 after reset completes.
+        ";
+
+        default sw = r;
+        default hw = w;
+
+        field {
+            desc = "Status of switch 0";
+            reset = 0;
+        } switch_0[0:0];
+
+        field {
+            desc = "Status of switch 1";
+            reset = 0;
+        } switch_1[1:1];
+
+        field {
+            desc = "Status of switch 2";
+            reset = 0;
+        } switch_2[2:2];
+
+        field {
+            desc = "Status of switch 3";
+            reset = 0;
+        } switch_3[3:3];
+
+        field {
+            desc = "Status of switch 4";
+            reset = 0;
+        } switch_4[4:4];
+
+        field {
+            desc = "Status of switch 5";
+            reset = 0;
+        } switch_5[5:5];
+
+        field {
+            desc = "Status of switch 6";
+            reset = 0;
+        } switch_6[6:6];
+
+        field {
+            desc = "Status of switch 7";
+            reset = 0;
+        } switch_7[7:7];
+
+        field {
+            sw = r;
+            hw = rw;
+            desc = "Indicates that the device has completed reset and is operational (1).";
+            reset = 0;
+        } reset_status[8:8];
+    } ios_status @ 0x18;
+
+    reg {
+        name = "Bad address counter";
+        desc = "Register used to count the number of bad address accesses.";
+
+        default sw = r;
+        default hw = rw;
+
+        field {
+            desc = "Counter value, incremented on each bad address access.";
+            reset = 0;
+            counter;
+        } count[31:0];
+    } bad_address_counter @ 0x1C;
+
+    reg {
+        name = "Bad address reset configuration register";
+        desc = "Register used to configure the bad address reset behavior.";
+
+        default sw = rw;
+        default hw = r;
+
+        field {
+            desc = "
+            Reset threshold. When enabled, a reset is requested when the counter reaches or exceeds this value.
+                Defaults to 0d20 (0x14).
+                Range: 0d0 to 0d255 (0x00 to 0xFF)
+                ";
+            reset = 0x14;
+        } max_bad_address_count[7:0];
+
+        field {
+            desc = "
+            Configure reset requests from the bad address counter:
+                0: Disable bad address reset requests.
+                1: Request a reset when bad_address_counter.count >= bad_address_reset_config.max_bad_address_count.
+            ";
+            reset = 0;
+        } bad_address_rst_req_en[8:8];
+    } bad_address_reset_config @ 0x20;
+
+    reg {
+        name = "UART start bit error counter";
+        desc = "Register used to count the number of UART start bit errors.";
+
+        default sw = r;
+        default hw = rw;
+
+        field {
+            desc = "Counter value, incremented on each UART start bit error";
+            reset = 0;
+            counter;
+        } count[31:0];
+    } uart_start_bit_error_counter @ 0x24;
+
+    reg {
+        name = "UART stop bit error counter";
+        desc = "Register used to count the number of UART stop bit errors.";
+
+        default sw = r;
+        default hw = rw;
+
+        field {
+            desc = "Counter value, incremented on each UART stop bit error";
+            reset = 0;
+            counter;
+        } count[31:0];
+    } uart_stop_bit_error_counter @ 0x28;
+
+    reg {
+        name = "Test Register 1";
+        desc = "Register used to test a 32-bit read/write register with all bits used for data.";
+
+        default sw = rw;
+        default hw = na;
+
+        field {
+            desc = "Test bits";
+            reset = 0;
+        } test_bits[31:0];
+    } test_register_1 @ 0xF8;
+
+    reg {
+        name = "Test Register 2";
+        desc = "Register used to test a 32-bit read/write register with all bits used for data.";
+
+        default sw = rw;
+        default hw = na;
+
+        field {
+            desc = "Test bits";
+            reset = 0;
+        } test_bits[31:0];
+    } test_register_2 @ 0xFC;
+};

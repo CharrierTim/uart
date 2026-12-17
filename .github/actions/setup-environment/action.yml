@@ -17,8 +17,8 @@ runs:
       with:
         python-version: "3.13"
 
-    - name: Setup uv
-      uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+    - name: Install uv
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
     - name: Install Python requirements
       shell: bash
@@ -34,8 +34,8 @@ runs:
       shell: bash
       run: |
         mkdir -p ~/ghdl
-        wget https://github.com/ghdl/ghdl/releases/download/v6.0.0-rc2/ghdl-mcode-6.0.0-rc2-ubuntu24.04-x86_64.tar.gz
-        tar zxvf ghdl-mcode-6.0.0-rc2-ubuntu24.04-x86_64.tar.gz -C ~/ghdl --strip-components=1
+        wget https://github.com/ghdl/ghdl/releases/download/v6.1.0/ghdl-mcode-6.1.0-ubuntu26.04-x86_64.tar.gz
+        tar zxvf ghdl-mcode-6.1.0-ubuntu26.04-x86_64.tar.gz -C ~/ghdl --strip-components=1
 
     - name: Add GHDL to PATH
       shell: bash
@@ -44,3 +44,27 @@ runs:
     - uses: nickg/setup-nvc@v1
       with:
         version: r1.23.1
+
+    # See https://forum.que.no/d/78-best-way-to-run-in-github-ci
+    - name: Install JanusHDL
+      shell: bash
+      run: |
+        set -euo pipefail
+
+        version="$(curl -fsSL https://que.no/janushdl/downloads/latest.txt)"
+        if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          echo "::error::Unexpected JanusHDL version: $version"
+          exit 1
+        fi
+
+        cd "$RUNNER_TEMP"
+        archive="janushdl-${version}-linux-x86_64.tar.gz"
+        curl -fsSLO "https://que.no/janushdl/downloads/$archive"
+        curl -fsSL "https://que.no/janushdl/downloads/janushdl-${version}-sha256sums.txt" \
+          | grep -F "  $archive" \
+          | sha256sum -c
+
+        tar -xzf "$archive"
+        install_dir="$RUNNER_TEMP/janushdl-${version}-linux-x86_64"
+        test -x "$install_dir/bin/jhdl"
+        echo "$install_dir/bin" >> "$GITHUB_PATH"

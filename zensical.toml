@@ -1,0 +1,125 @@
+[project]
+site_name = "UART Project"
+site_author = "Timothée Charrier"
+site_description = "Simulate the ZedBoard FPGA design, send UART commands and look up AXI4-Lite registers."
+site_url = "https://charriertim.github.io/uart/"
+copyright = "Copyright &copy; 2026 Timothée Charrier"
+repo_name = "CharrierTim/uart"
+repo_url = "https://github.com/CharrierTim/uart"
+edit_uri = "edit/main/hw/"
+docs_dir = "hw"
+exclude_docs = """
+*
+!/doc/**
+!/dv/doc/**
+!/ip/*/doc/**
+!/top_fpga/doc/**
+"""
+
+nav = [
+    { Home = [
+        { Overview = "doc/index.md" },
+    ] },
+    { "Get started" = [
+        { "Setup and usage" = "doc/usage.md" },
+    ] },
+    { "IP reference" = [
+        { Overview = "doc/modules.md" },
+        { "Top FPGA" = "top_fpga/doc/top_fpga.md" },
+        { "Clock and Reset Manager" = "ip/clk_rst_manager/doc/clk_rst_manager.md" },
+        { "Register map" = "ip/regblock/doc/regblock.md" },
+        { UART = [
+            { "UART AXI-Lite Bridge" = "ip/uart/doc/uart_axi_lite_bridge.md" },
+            { "UART RX" = "ip/uart/doc/uart_rx.md" },
+            { "UART TX" = "ip/uart/doc/uart_tx.md" },
+        ] },
+        { SPI = [
+            { "SPI Master" = "ip/spi/doc/spi_master.md" },
+        ] },
+        { VGA = [
+            { "VGA Controller" = "ip/vga/doc/vga_controller.md" },
+        ] },
+    ] },
+    { Verification = [
+        { "FPGA integration testbench" = "dv/doc/tb_top_fpga.md" },
+        { "FPGA integration testcases" = "dv/doc/testcases_top_fpga.md" },
+        { "IP testcases" = [
+            { "Clock and Reset Manager" = "ip/clk_rst_manager/doc/tb_clk_rst_manager.md" },
+            { Regblock = "ip/regblock/doc/tb_regblock.md" },
+            { "SPI Master" = "ip/spi/doc/tb_spi_master.md" },
+            { UART = "ip/uart/doc/tb_uart.md" },
+            { "VGA Controller" = "ip/vga/doc/tb_vga_controller.md" },
+        ] },
+    ] },
+]
+
+extra_css = ["doc/assets/stylesheets/style.css"]
+extra_javascript = [
+    "https://viewer.diagrams.net/js/viewer-static.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/skins/default.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/wavedrom.min.js",
+    "doc/assets/javascripts/onload-events.js",
+    "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
+]
+
+[project.theme]
+variant = "modern"
+font.text = "Roboto"
+font.code = "Roboto Mono"
+features = [
+    "announce.dismiss",
+    "content.action.edit",
+    "content.code.annotate",
+    "content.code.copy",
+    "content.tabs.link",
+    "header.autohide",
+    "navigation.footer",
+    "navigation.instant",
+    "navigation.instant.prefetch",
+    "navigation.instant.preview",
+    "navigation.instant.progress",
+    "navigation.path",
+    "navigation.sections",
+    "navigation.tabs",
+    "navigation.top",
+    "navigation.tracking",
+    "search.highlight",
+    "toc.integrate",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "material/brightness-7"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "material/brightness-4"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+toc.toc_depth = 2
+pymdownx.arithmatex.generic = true
+pymdownx.caret = {}
+pymdownx.critic = {}
+pymdownx.details = {}
+pymdownx.keys = {}
+pymdownx.mark = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.tilde = {}
+
+[project.plugins.search]
+
+[project.plugins.redirects.redirect_maps]
+"index.md" = "doc/index.md"
+"usage.md" = "doc/usage.md"
+"modules.md" = "doc/modules.md"
+"dv/doc/testcases.md" = "dv/doc/testcases_top_fpga.md"

@@ -8,9 +8,6 @@ dependencies = [
     # Keep sorted
     "docstrfmt",
     "gcovr",
-    "mkdocs-drawio",
-    "mkdocs-material",
-    "mkdocs",
     "peakrdl-markdown",
     "peakrdl-regblock-vhdl",
     "peakrdl",
@@ -20,8 +17,11 @@ dependencies = [
     "rdlfmt",
     "rtoml",
     "ruff",
+    "rumdl",
     "vsg",
     "vunit-hdl @ git+https://github.com/VUnit/vunit.git@master",
+    "vunit-janushdl @ git+https://github.com/CharrierTim/vunit-janushdl.git@feature/add-janushdl-coverage",
+    "zensical",
 ]
 license = "MIT"
 license-files = ["LICENSE"]
@@ -72,7 +72,7 @@ exclude = [
     "oss-cad-suite",
     "site-packages",
     "venv",
-    "cores",
+    "hw/vendor",
 ]
 line-length = 120
 indent-width = 4
@@ -139,10 +139,57 @@ docstring-code-line-length = 120
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
 
-# ## =====================================================================================================================
-# # Workaround for `error: Multiple top-level packages discovered in a flat-layout:`
-# # See https://stackoverflow.com/questions/72294299/multiple-top-level-packages-discovered-in-a-flat-layout
-# ## =====================================================================================================================
+## =====================================================================================================================
+# Workaround for `error: Multiple top-level packages discovered in a flat-layout:` when using `pip install .`
+# See https://stackoverflow.com/questions/72294299/multiple-top-level-packages-discovered-in-a-flat-layout
+## =====================================================================================================================
 
-# [tool.setuptools]
-# py-modules = []
+[tool.setuptools]
+py-modules = []
+
+## =====================================================================================================================
+# RUMDL configuration
+## =====================================================================================================================
+
+[tool.rumdl]
+# Global configuration options
+line-length = 100
+disable = ["MD033"] # Embedded HTML is used for MkDocs diagrams and generated register tables
+# extend-enable = ["MD060"]  # Add opt-in rules (additive, keeps defaults)
+# extend-disable = []  # Additional rules to disable (additive)
+exclude = [
+    # Common directories to exclude
+    ".git",
+    ".github",
+    "node_modules",
+    "vendor",
+    "dist",
+    "build",
+    "hw/vendor",
+]
+respect-gitignore = true
+
+[tool.rumdl.per-file-ignores]
+"hw/index.md" = ["MD041"] # This file only includes the actual documentation index
+
+# Rule-specific configurations (uncomment and modify as needed)
+
+[tool.rumdl.MD003]
+style = "atx" # Heading style (atx, atx_closed, setext)
+
+[tool.rumdl.MD004]
+style = "asterisk" # Unordered list style (asterisk, plus, dash, consistent)
+
+[tool.rumdl.MD007]
+indent = 4 # Unordered list indentation
+
+[tool.rumdl.MD013]
+line-length = 100   # Line length
+code-blocks = false # Exclude code blocks from line length check
+tables = false      # Exclude tables from line length check
+headings = true     # Include headings in line length check
+reflow = true       # Wrap prose paragraphs to the configured line length
+
+[tool.rumdl.MD044]
+names = ["rumdl", "Markdown", "GitHub"] # Proper names that should be capitalized correctly
+code-blocks = false                     # Check code blocks for proper names (default: false, skips code blocks)

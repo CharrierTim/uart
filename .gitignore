@@ -6,6 +6,10 @@
 **/*.egg-info
 **/build
 
+# Zensical
+**/site
+/.cache/
+
 # VUnit
 **/vunit_out
 **/work
@@ -17,7 +21,7 @@
 **/.vscode/
 
 # Vivado
-synthesis/uart
+hw/syn/uart
 **/*vivado.log
 **/*vivado.jou
 **/*.backup.log
@@ -25,7 +29,7 @@ synthesis/uart
 **/*.bit
 
 # IPs testbench
-bench/**/results
+hw/**/dv/results
 
 # Generated files
 tools/vsg/report/vsg_vhdl.xml
