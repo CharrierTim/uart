@@ -86,7 +86,7 @@ addrmap regblock {
 
     reg {
         name = "SPI TX Control";
-        desc = "Register used to send data over SPI. Writing to this register starts the SPI transaction.";
+        desc = "Register used to send data over SPI. Write 1 to tx_data_valid (bit 8) to request a transfer.";
 
         default sw = rw;
         default hw = r;
@@ -146,9 +146,9 @@ addrmap regblock {
     reg {
         name = "Switches and LEDs Status";
         desc = "
-        Register used to read the status of the input switches or leds.
+        Register used to read the input switches and reset status.
             - Bits 0-7 correspond to switches 0-7, respectively.
-            - Bit    8 indicates if the device is in reset (1) or not (0).
+            - Bit 8 is 0 during reset and becomes 1 after reset completes.
         ";
 
         default sw = r;
@@ -225,7 +225,7 @@ addrmap regblock {
 
         field {
             desc = "
-            Maximum allowed value for the bad address counter before triggering a reset.
+            Reset threshold. When enabled, a reset is requested when the counter reaches or exceeds this value.
                 Defaults to 0d20 (0x14).
                 Range: 0d0 to 0d255 (0x00 to 0xFF)
                 ";
@@ -234,9 +234,9 @@ addrmap regblock {
 
         field {
             desc = "
-            Configure a reset generation when the bad address counter exceeds the maximum allowed value:
-                0: Disable the reset generation when bad_address_counter.count > bad_address_reset_config.max_bad_address_count.
-                1: Enable the reset generation when bad_address_counter.count > bad_address_reset_config.max_bad_address_count.
+            Configure reset requests from the bad address counter:
+                0: Disable bad address reset requests.
+                1: Request a reset when bad_address_counter.count >= bad_address_reset_config.max_bad_address_count.
             ";
             reset = 0;
         } bad_address_rst_req_en[8:8];

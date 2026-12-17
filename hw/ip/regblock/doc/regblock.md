@@ -14,21 +14,21 @@ and generated VHDL is placed in
 
 ## Summary
 
-| Name                                                                              | Offset | Length | Description                                                                               |
-| :-------------------------------------------------------------------------------- | :----- | :----: | :---------------------------------------------------------------------------------------- |
-| regblock.[`git_hash`](#git_hash-register)                                         | `0x00` |   4    | Register indicating the git hash of the repository at the time of bitstream generation.   |
-| regblock.[`git_status`](#git_status-register)                                     | `0x04` |   4    | Register indicating the git status of the repository at the time of bitstream generation. |
-| regblock.[`fpga_id`](#fpga_id-register)                                           | `0x08` |   4    | Register indicating the FPGA identification information.                                  |
-| regblock.[`spi_tx_control`](#spi_tx_control-register)                             | `0x0C` |   4    | Register used to send data over SPI. Writing to this register starts the SPI transaction. |
-| regblock.[`spi_rx_data`](#spi_rx_data-register)                                   | `0x10` |   4    | Register used to receive data over SPI.                                                   |
-| regblock.[`vga_color_control`](#vga_color_control-register)                       | `0x14` |   4    | Register used to set the VGA output color.                                                |
-| regblock.[`ios_status`](#ios_status-register)                                     | `0x18` |   4    | Register used to read the status of the input switches or leds.                           |
-| regblock.[`bad_address_counter`](#bad_address_counter-register)                   | `0x1C` |   4    | Register used to count the number of bad address accesses.                                |
-| regblock.[`bad_address_reset_config`](#bad_address_reset_config-register)         | `0x20` |   4    | Register used to configure the bad address reset behavior.                                |
-| regblock.[`uart_start_bit_error_counter`](#uart_start_bit_error_counter-register) | `0x24` |   4    | Register used to count the number of UART start bit errors.                               |
-| regblock.[`uart_stop_bit_error_counter`](#uart_stop_bit_error_counter-register)   | `0x28` |   4    | Register used to count the number of UART stop bit errors.                                |
-| regblock.[`test_register_1`](#test_register_1-register)                           | `0xF8` |   4    | Register used to test a 32-bit read/write register with all bits used for data.           |
-| regblock.[`test_register_2`](#test_register_2-register)                           | `0xFC` |   4    | Register used to test a 32-bit read/write register with all bits used for data.           |
+| Name                                                                              | Offset | Length | Description                                                                                  |
+| :-------------------------------------------------------------------------------- | :----- | :----: | :------------------------------------------------------------------------------------------- |
+| regblock.[`git_hash`](#git_hash-register)                                         | `0x00` |   4    | Register indicating the git hash of the repository at the time of bitstream generation.      |
+| regblock.[`git_status`](#git_status-register)                                     | `0x04` |   4    | Register indicating the git status of the repository at the time of bitstream generation.    |
+| regblock.[`fpga_id`](#fpga_id-register)                                           | `0x08` |   4    | Register indicating the FPGA identification information.                                     |
+| regblock.[`spi_tx_control`](#spi_tx_control-register)                             | `0x0C` |   4    | Register used to send data over SPI. Write 1 to tx_data_valid (bit 8) to request a transfer. |
+| regblock.[`spi_rx_data`](#spi_rx_data-register)                                   | `0x10` |   4    | Register used to receive data over SPI.                                                      |
+| regblock.[`vga_color_control`](#vga_color_control-register)                       | `0x14` |   4    | Register used to set the VGA output color.                                                   |
+| regblock.[`ios_status`](#ios_status-register)                                     | `0x18` |   4    | Register used to read the input switches and reset status.                                   |
+| regblock.[`bad_address_counter`](#bad_address_counter-register)                   | `0x1C` |   4    | Register used to count the number of bad address accesses.                                   |
+| regblock.[`bad_address_reset_config`](#bad_address_reset_config-register)         | `0x20` |   4    | Register used to configure the bad address reset behavior.                                   |
+| regblock.[`uart_start_bit_error_counter`](#uart_start_bit_error_counter-register) | `0x24` |   4    | Register used to count the number of UART start bit errors.                                  |
+| regblock.[`uart_stop_bit_error_counter`](#uart_stop_bit_error_counter-register)   | `0x28` |   4    | Register used to count the number of UART stop bit errors.                                   |
+| regblock.[`test_register_1`](#test_register_1-register)                           | `0xF8` |   4    | Register used to test a 32-bit read/write register with all bits used for data.              |
+| regblock.[`test_register_2`](#test_register_2-register)                           | `0xFC` |   4    | Register used to test a 32-bit read/write register with all bits used for data.              |
 
 ## git_hash register
 
@@ -101,7 +101,7 @@ Register indicating the FPGA identification information.
 
 ## spi_tx_control register
 
-Register used to send data over SPI. Writing to this register starts the SPI transaction.
+Register used to send data over SPI. Write 1 to tx_data_valid (bit 8) to request a transfer.
 
 * Offset: `0x0C`
 * Reset default: `0x0`
@@ -174,10 +174,10 @@ The color is specified in RGB format, with 4 bits for each channel (red, green, 
 
 ## ios_status register
 
-Register used to read the status of the input switches or leds.
+Register used to read the input switches and reset status.
 
 * Bits 0-7 correspond to switches 0-7, respectively.
-* Bit 8 indicates if the device is in reset (1) or not (0).
+* Bit 8 is 0 during reset and becomes 1 after reset completes.
 * Offset: `0x18`
 * Reset default: `0x0`
 * Reset mask: `0x1FF`
@@ -243,26 +243,25 @@ Register used to configure the bad address reset behavior.
 
 <div class="register-bits-table" markdown="1">
 
-| Bits  | Type  | Reset  | Name                                                                      |
-| :---: | :---: | :----: | :------------------------------------------------------------------------ |
-| 31:9  |       |        | Reserved                                                                  |
-|   8   |  rw   | `0x0`  | [bad_address_rst_req_en](#bad_address_reset_configbad_address_rst_req_en) |
-|  7:0  |  rw   | `0x14` | [max_bad_address_count](#bad_address_reset_configmax_bad_address_count)   |
+| Bits  | Type  | Reset  | Name                                                                      | Description                                                    |
+| :---: | :---: | :----: | :------------------------------------------------------------------------ | :------------------------------------------------------------- |
+| 31:9  |       |        |                                                                           | Reserved                                                       |
+|   8   |  rw   | `0x0`  | [bad_address_rst_req_en](#bad_address_reset_configbad_address_rst_req_en) | Enable bad address reset requests.                             |
+|  7:0  |  rw   | `0x14` | [max_bad_address_count](#bad_address_reset_configmax_bad_address_count)   | Maximum allowed bad address count before a reset is requested. |
 
 </div>
 
 #### bad_address_reset_config.bad_address_rst_req_en
 
-Configure a reset generation when the bad address counter exceeds the maximum allowed value:
+Configure reset requests from the bad address counter:
 
-* 0: Disable the reset generation when
-    `bad_address_counter.count > bad_address_reset_config.max_bad_address_count`.
-* 1: Enable the reset generation when
-    `bad_address_counter.count > bad_address_reset_config.max_bad_address_count`.
+* 0: Disable bad address reset requests.
+* 1: Request a reset when `bad_address_counter.count >=
+    bad_address_reset_config.max_bad_address_count`.
 
 #### bad_address_reset_config.max_bad_address_count
 
-Maximum allowed value for the bad address counter before triggering a reset.
+Reset threshold. When enabled, a reset is requested when the counter reaches or exceeds this value.
 
 Defaults to `0d20` (`0x14`).
 
