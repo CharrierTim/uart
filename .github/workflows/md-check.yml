@@ -1,8 +1,18 @@
 name: md-check
+on:
+  push:
+    branches:
+      - main
+      - dev
+    paths:
+      - "**/*.md"
+  pull_request:
+    paths:
+      - "**/*.md"
 
 jobs:
-  rumdl-check:
+  linting:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: rvben/rumdl@v0
