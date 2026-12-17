@@ -33,8 +33,15 @@ nav = [
     { VGA = [{ "VGA Controller" = "ip/vga/doc/vga_controller.md" }] },
   ] },
   { Verification = [
-    { "FPGA testbench" = "dv/doc/tb_top_fpga.md" },
-    { "Test cases" = "dv/doc/testcases.md" },
+    { "FPGA integration testbench" = "dv/doc/tb_top_fpga.md" },
+    { "FPGA integration testcases" = "dv/doc/testcases_top_fpga.md" },
+    { "IP testcases" = [
+      { "Clock and Reset Manager" = "ip/clk_rst_manager/doc/tb_clk_rst_manager.md" },
+      { Regblock = "ip/regblock/doc/tb_regblock.md" },
+      { "SPI Master" = "ip/spi/doc/tb_spi_master.md" },
+      { UART = "ip/uart/doc/tb_uart.md" },
+      { "VGA Controller" = "ip/vga/doc/tb_vga_controller.md" },
+    ] },
   ] },
 ]
 
@@ -107,3 +114,4 @@ pymdownx.tilde = {}
 "index.md" = "doc/index.md"
 "usage.md" = "doc/usage.md"
 "modules.md" = "doc/modules.md"
+"dv/doc/testcases.md" = "dv/doc/testcases_top_fpga.md"

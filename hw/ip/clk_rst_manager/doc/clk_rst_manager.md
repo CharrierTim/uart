@@ -8,12 +8,12 @@ VHDL Source:
 The clock and reset manager generates the internal system and VGA clock domains from the external
 FPGA clock. It also generates an active-high reset for each clock domain.
 
-A reset is requested when either condition is true:
+A reset is requested when any of these conditions is true:
 
 * `PAD_I_ARST_P` is asserted.
 * The PLL lock output is de-asserted.
-* If `I_BAD_ADDRESS_RST_REQ_EN` is asserted and the bad address
-  counter (`I_BAD_ADDRESS_COUNTER`) exceeds the maximum allowed value (`I_MAX_BAD_ADDRESS_COUNT`).
+* `I_BAD_ADDRESS_RST_REQ_EN` is asserted and the bad address
+  counter (`I_BAD_ADDRESS_COUNTER`) reaches or exceeds `I_MAX_BAD_ADDRESS_COUNT`.
 
 ## Clocking Configuration
 
@@ -90,7 +90,7 @@ ______________________________________________________________________
 | `PAD_I_ARST_P`             | std_logic                               |    in     | -             | External asynchronous reset, active high                   |
 | `I_BAD_ADDRESS_RST_REQ_EN` | std_logic                               |    in     | -             | Bad address reset request enable                           |
 | `I_BAD_ADDRESS_COUNTER`    | vector[G_BAD_ADDRESS_COUNTER_WIDTH-1:0] |    in     | -             | Bad address counter value                                  |
-| `I_MAX_BAD_ADDRESS_COUNT`  | vector[7:0]                             |    in     | -             | Maximum allowed bad address count before reset is asserted |
+| `I_MAX_BAD_ADDRESS_COUNT`  | vector[7:0]                             |    in     | -             | Inclusive threshold for enabled bad address reset requests |
 | `O_INTERNAL_CLK`           | std_logic                               |    out    | 0             | 50 MHz internal system clock                               |
 | `O_INTERNAL_ARST_P`        | std_logic                               |    out    | 1             | Internal system reset, active high                         |
 | `O_VGA_CLK`                | std_logic                               |    out    | 0             | 65 MHz VGA clock                                           |
@@ -115,31 +115,16 @@ asserting `PAD_I_ARST_P`.
 
 The FPGA instantiates the
 [`olo_base_reset_gen`](https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_reset_gen.md)
-module with the following generics for the system clock domain reset:
+module once per clock domain (system and VGA). Both instances use the manager's generic values:
 
 <div class="generics-table" markdown="1">
 
-| Generic Name         | Type      | Default Value | Description                                                        |
-| -------------------- | --------- | ------------- | ------------------------------------------------------------------ |
-| `RstPulseCycles_g`   | positive  | 0d3           | Minimum duration of the reset pulse in clock cycles                |
-| `RstInPolarity_g`    | std_logic | 0b1           | Polarity of 'RstIn'.                                               |
-| `AsyncResetOutput_g` | boolean   | false         | False -> Reset signal is asserted synchronously.                   |
-| `SyncStages_g`       | positive  | 0d3           | Number of synchronization stages for the multi-stage synchronizer. |
-
-</div>
-
-The FPGA instantiates the
-[`olo_base_reset_gen`](https://github.com/open-logic/open-logic/blob/main/doc/base/olo_base_reset_gen.md)
-module with the following generics for the VGA clock domain reset:
-
-<div class="generics-table" markdown="1">
-
-| Generic Name         | Type      | Default Value | Description                                                        |
-| -------------------- | --------- | ------------- | ------------------------------------------------------------------ |
-| `G_RST_PULSE_CYCLES` | positive  | 0d3           | Minimum duration of each generated reset pulse in clock cycles     |
-| `G_RST_POLARITY`     | std_logic | 0b1           | Input polarity used by the Open Logic reset generators             |
-| `G_ASYNC_RST_OUTPUT` | boolean   | true          | Assert reset asynchronously when true; de-assertion is synchronous |
-| `G_RESYNC_NB_STAGES` | positive  | 0d3           | Number of reset synchronization stages                             |
+| Generic Name         | Type      | Default Value | Description                                                         |
+| -------------------- | --------- | ------------- | ------------------------------------------------------------------- |
+| `RstPulseCycles_g`   | positive  | 0d3           | `G_RST_PULSE_CYCLES`: minimum reset duration in domain clock cycles |
+| `RstInPolarity_g`    | std_logic | 0b1           | `G_RST_POLARITY`: reset input polarity                              |
+| `AsyncResetOutput_g` | boolean   | false         | `G_ASYNC_RST_OUTPUT`: false selects synchronous assertion           |
+| `SyncStages_g`       | positive  | 0d3           | `G_RESYNC_NB_STAGES`: number of synchronization stages              |
 
 </div>
 

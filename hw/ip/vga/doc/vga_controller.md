@@ -7,29 +7,29 @@ VHDL Source:
 
 The VGA Controller is a hardware module that generates timing signals for VGA video output.
 
-Only works for the [TE 4-1734682-2](https://www.te.com/en/product-4-1734682-2.html?RQPN=4-1734682-2)
-used on the Zedboard.
+The timing is configurable. The controller defaults to 640×480 active pixels; the
+[FPGA top level](../../../top_fpga/doc/top_fpga.md#vga) configures 1024×768 for the ZedBoard.
 
-______________________________________________________________________
+---
 
 ## Generics
 
 <div class="generics-table" markdown="1">
 
-| Generic Name      | Type    | Default Value | Description                                |
-| ----------------- | ------- | ------------- | ------------------------------------------ |
-| `G_H_PIXELS`      | integer | 0d640         | Horizontal resolution in pixels            |
-| `G_H_FRONT_PORCH` | integer | 0d16          | Horizontal front porch in pixels           |
-| `G_H_SYNC_PULSE`  | integer | 0d96          | Horizontal synchronization pulse in pixels |
-| `G_H_BACK_PORCH`  | integer | 0d48          | Horizontal back porch in pixels            |
-| `G_V_PIXELS`      | integer | 0d480         | Vertical resolution in pixels              |
-| `G_V_FRONT_PORCH` | integer | 0d10          | Vertical front porch in pixels             |
-| `G_V_SYNC_PULSE`  | integer | 0d2           | Vertical synchronization pulse in pixels   |
-| `G_V_BACK_PORCH`  | integer | 0d33          | Vertical back porch in pixels              |
+| Generic Name      | Type     | Default Value | Description                                |
+| ----------------- | -------- | ------------- | ------------------------------------------ |
+| `G_H_PIXELS`      | positive | 0d640         | Horizontal resolution in pixels            |
+| `G_H_FRONT_PORCH` | positive | 0d16          | Horizontal front porch in pixels           |
+| `G_H_SYNC_PULSE`  | positive | 0d96          | Horizontal synchronization pulse in pixels |
+| `G_H_BACK_PORCH`  | positive | 0d48          | Horizontal back porch in pixels            |
+| `G_V_PIXELS`      | positive | 0d480         | Vertical resolution in lines               |
+| `G_V_FRONT_PORCH` | positive | 0d10          | Vertical front porch in lines              |
+| `G_V_SYNC_PULSE`  | positive | 0d2           | Vertical synchronization pulse in lines    |
+| `G_V_BACK_PORCH`  | positive | 0d33          | Vertical back porch in lines               |
 
 </div>
 
-______________________________________________________________________
+---
 
 ## Inputs and Outputs
 
@@ -56,13 +56,13 @@ ______________________________________________________________________
 The input vector `I_MANUAL_COLORS` is coming from the `CLK_SYS` clock domain and must be
 resynchronized to the `CLK_VGA` clock domain.
 
-______________________________________________________________________
+---
 
 ## Architecture
 
 <div data-drawio="ULCzbBcuHW_X1jjzLLpb" aria-label="VGA Controller Architecture"></div>
 
-______________________________________________________________________
+---
 
 ## Sub-modules
 
@@ -79,4 +79,4 @@ module with the following generics:
 
 </div>
 
-______________________________________________________________________
+---

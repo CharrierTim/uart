@@ -13,7 +13,7 @@ Checks the AXI Lite interface of the [regblock module](regblock.md).
 1. **Reset the DUT**
 
     * Call [`proc_reset_dut`](#procedure-proc_reset_dut)
-    * Wait for 100 µs
+    * Wait for 10 µs
 
 1. **Check Default Register Values**
 
@@ -52,7 +52,7 @@ Checks the AXI Lite interface of the [regblock module](regblock.md).
 1. **Verify Read-Write Registers**
 
     * Call [`proc_reset_dut`](#procedure-proc_reset_dut)
-    * Wait for 100 µs
+    * Wait for 10 µs
     * For each read-write register:
         * [`C_REG_SPI_TX_CONTROL`](regblock.md#spi_tx_control-register)
         * [`C_REG_VGA_COLOR_CONTROL`](regblock.md#vga_color_control-register)
@@ -63,12 +63,12 @@ Checks the AXI Lite interface of the [regblock module](regblock.md).
     Call [`proc_axi_lite_check_read_write`](#procedure-proc_axi_lite_check_read_write)
     and verify that write attempts change the value as expected.
 
-1. **Write some arbitrary values to the read-write registers**
+1. **Write and Verify Specific Register Values**
 
-    * Write `0x5555_5555` to [`C_REG_SPI_TX_CONTROL`](regblock.md#spi_tx_control-register) with
+    * Write `0x0000_0100` to [`C_REG_SPI_TX_CONTROL`](regblock.md#spi_tx_control-register) with
         [`proc_axi_lite_write`](#procedure-proc_axi_lite_write)
-    * Read back and verify value with is equal to `0x000_0000`
-        [`proc_axi_lite_check`](#procedure-proc_axi_lite_check).
+    * Verify readback is `0x0000_0000` with [`proc_axi_lite_check`](#procedure-proc_axi_lite_check);
+        bit 8 is a pulse bit.
     * Write `0x0000_00FF` to [`C_REG_SPI_TX_CONTROL`](regblock.md#spi_tx_control-register) with
         [`proc_axi_lite_write`](#procedure-proc_axi_lite_write)
     * Read back and verify value with is equal to `0x0000_00FF`
@@ -83,6 +83,128 @@ Checks the AXI Lite interface of the [regblock module](regblock.md).
         [`proc_axi_lite_write`](#procedure-proc_axi_lite_write)
     * Read back and verify value with is equal to `0x0000_00AE`
         [`proc_axi_lite_check`](#procedure-proc_axi_lite_check).
+
+______________________________________________________________________
+
+## Testcase 02: `test_regblock_hw_if`
+
+### Description
+
+Checks reset values on the register block's hardware interface outputs.
+
+### Steps
+
+1. **Reset the DUT**
+
+    * Call [`proc_reset_dut`](#procedure-proc_reset_dut) and wait for 10 µs.
+
+1. **Check Hardware Output Defaults**
+
+    * Check the SPI transmit byte and VGA RGB fields against their reset values.
+    * Check that `ios_status.reset_status` is `1`.
+    * Check the bad-address count, maximum count, and reset-request enable against their defaults.
+    * Check the UART start- and stop-bit error counters against their defaults.
+
+______________________________________________________________________
+
+## Testcase 03: `test_regblock_bad_addr`
+
+### Description
+
+Checks AXI-Lite error responses and counter increments for unmapped addresses.
+
+### Steps
+
+1. **Reset the DUT**
+
+    * Call [`proc_reset_dut`](#procedure-proc_reset_dut), wait for 10 µs, and check that
+        [`BAD_ADDRESS_COUNTER`](regblock.md#bad_address_counter-register) is zero.
+
+1. **Read and Write Fixed Invalid Addresses**
+
+    * Read `0x7C` and `0x40` with
+        [`proc_axi_lite_read_bad_addr`](#procedure-proc_axi_lite_read_bad_addr). Check that
+        each read returns `SLVERR` and zero data, then verify the counter is `2`.
+    * Write to the same addresses with
+        [`proc_axi_lite_write_bad_addr`](#procedure-proc_axi_lite_write_bad_addr). Check
+        that each write returns `SLVERR`, then verify the counter is `4`.
+
+1. **Repeat With Random Invalid Accesses**
+
+    * Reset the DUT and wait for 10 µs.
+    * Perform `G_RANDOM_ITERATIONS` randomly selected reads or writes at addresses from `0x2C`
+        through `0xF4` using the same helpers. Wait 100 ns after each access.
+    * Verify that the counter equals `G_RANDOM_ITERATIONS`.
+
+______________________________________________________________________
+
+## Testcase 04: `test_regblock_random_rw`
+
+### Description
+
+Checks AXI-Lite write and readback with random data on the two test registers.
+
+### Steps
+
+1. **Reset the DUT**
+
+    * Call [`proc_reset_dut`](#procedure-proc_reset_dut) and wait for 10 µs.
+
+1. **Write and Read Back Random Values**
+
+    * For each of `G_RANDOM_ITERATIONS`, choose a random 32-bit value and randomly select
+        [`TEST_REGISTER_1`](regblock.md#test_register_1-register) or
+        [`TEST_REGISTER_2`](regblock.md#test_register_2-register).
+    * Write the value with [`proc_axi_lite_write`](#procedure-proc_axi_lite_write) and verify
+        it with [`proc_axi_lite_check`](#procedure-proc_axi_lite_check).
+
+______________________________________________________________________
+
+## Testcase 05: `test_regblock_write_byte_enable`
+
+### Description
+
+Checks that an AXI-Lite write changes only the bytes selected by the byte-enable mask.
+
+### Steps
+
+1. **Enable Only the Least Significant Byte**
+
+    * Call [`proc_reset_dut`](#procedure-proc_reset_dut) and wait for 10 µs.
+    * Write the complement of the reset value to
+        [`TEST_REGISTER_1`](regblock.md#test_register_1-register) with byte enable `0001`.
+    * Verify that bits `[7:0]` changed and the other bytes retained their reset values.
+
+1. **Enable Two Nonadjacent Bytes**
+
+    * Reset the DUT again and wait for 10 µs.
+    * Repeat the write with byte enable `1010`. Verify that only bits `[31:24]` and `[15:8]`
+        changed.
+
+______________________________________________________________________
+
+## Testcase 06: `test_regblock_uart_counter_registers`
+
+### Description
+
+Checks that the UART start- and stop-bit error counter registers reflect increment requests
+on the hardware interface.
+
+### Steps
+
+1. **Check Reset Defaults**
+
+    * Call [`proc_reset_dut`](#procedure-proc_reset_dut) and wait for 10 µs.
+    * Check the defaults of
+        [`UART_START_BIT_ERROR_COUNTER`](regblock.md#uart_start_bit_error_counter-register) and
+        [`UART_STOP_BIT_ERROR_COUNTER`](regblock.md#uart_stop_bit_error_counter-register).
+
+1. **Increment and Read Back the Counters**
+
+    * Assert the start-bit counter increment input for five clock cycles. Read back through
+        AXI-Lite and verify the count is `5`.
+    * Assert the stop-bit counter increment input for 34 clock cycles. Read back through
+        AXI-Lite and verify the count is `34` (`0x22`).
 
 ______________________________________________________________________
 

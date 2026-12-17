@@ -4,7 +4,7 @@
 
 * **Python**: Version 3.11 or higher
 * At least one supported simulator: [**NVC**](https://github.com/nickg/nvc/releases),
-    [**GHDL**](https://github.com/ghdl/ghdl/releases), [**JanusHDL](https://que.no/janushdl/) or
+    [**GHDL**](https://github.com/ghdl/ghdl/releases), [**JanusHDL**](https://que.no/janushdl/) or
     **QuestaSim/ModelSim**
 * **Vivado**: Version 2025.2 (only required for synthesis and implementation)
 
@@ -42,7 +42,8 @@ git submodule update --init --recursive
     Without a higher or equal version, you may encounter an error with `VUnit`.
     See [this issue](https://github.com/astral-sh/uv/issues/9822) for more details.
 
-Create the project environment and install the dependencies from `uv.lock`:
+Create the project environment and install the dependencies. `uv sync` uses `uv.lock`;
+`pip install .` resolves dependencies from the project metadata instead.
 
 === "Linux/macOS"
 
@@ -82,8 +83,9 @@ Create the project environment and install the dependencies from `uv.lock`:
 
     The top-level examples below use `--without_unisim` and the included behavioral PLL model, so
     they do not require Vivado's precompiled Unisim/Unifast libraries. To use the Xilinx PLL
-    simulation netlist instead, install the simulator-specific libraries (for example,
-    `nvc --install vivado`) and omit `--without_unisim`.
+    simulation netlist instead, omit `--without_unisim` and make Vivado's simulation libraries
+    available. For example, use `nvc --install vivado` with NVC or
+    `jhdl lib compile amd <path-to-Vivado-data>` with JanusHDL.
 
 ### Basic Test Execution
 
@@ -155,7 +157,7 @@ Run testcases in parallel using multiple threads for faster execution:
 
 Where:
 
-* `-p0`: Runs each testcase in a separate thread (auto-detects number of CPU cores)
+* `-p0`: Lets VUnit choose the number of parallel workers from the available CPU cores.
 * `-p<N>`: Runs with N parallel threads (e.g., `-p4` for 4 threads)
 
 ### Coverage Analysis
@@ -192,8 +194,9 @@ Enable code coverage collection and generate an HTML coverage report:
         python hw/top_fpga/dv/run.py --coverage --without_unisim
         ```
 
-The coverage report will be generated in the `vunit_out/coverage_report` folder.
-Open `vunit_out/coverage_report/index.html` in your browser to view the results.
+Reports are generated under `vunit_out/coverage_report_<testbench_names>_<simulator>/`
+when using the default VUnit output directory. For example, the FPGA testbench with NVC
+uses `vunit_out/coverage_report_tb_top_fpga_nvc/`.
 
 ## Generating the bitstream
 
@@ -213,12 +216,13 @@ vivado -mode batch -nojournal -source hw/syn/scripts/run_synthesis.tcl
 When Vivado Unisim sources are unavailable, both simulation and VHDL-LS generation require
 `--without_unisim` explicitly to select the behavioral PLL model.
 
-The script auto-detects the simulator (1. `nvc` or 2. `GHDL` or 3. `QuestaSim`/`ModelSim`) but you
-can also explicitly specify the simulator to use:
+The script uses the simulator selected on the command line or via `VUNIT_SIMULATOR`.
+Otherwise it tries NVC, GHDL, QuestaSim/ModelSim, then JanusHDL, in that order.
 
 * `--nvc`: Use `nvc` as the simulator.
 * `--ghdl`: Use `GHDL` as the simulator.
 * `--questa` or `--modelsim`: Use `QuestaSim`/`ModelSim` as the simulator.
+* `--janushdl` or `--jhdl`: Use JanusHDL (`jhdl` must be on `PATH`).
 * `--without-unisim`: Use a custom behavioral PLL model (faster simulation without needing Vivado
     pre-compiled libraries)
 
@@ -295,4 +299,5 @@ To generate the register block, run the following command in the `root` folder:
 
 VHDL source files for the register block are generated under the `hw/ip/regblock/rtl` folder.
 
-An HTML and Markdown documentation is generated under the `tools/peakrdl/report` folder.
+The HTML report is generated under `tools/peakrdl/report/html/`, and the Markdown report is
+written to `tools/peakrdl/report/markdown/regblock/regblock.md`.

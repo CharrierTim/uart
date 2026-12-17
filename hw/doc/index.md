@@ -185,5 +185,5 @@ The FPGA defines the following inputs/outputs:
 
 ## Testbench
 
-* [Testbench description](../dv/doc/tb_top_fpga.md)
-* [Testcases description](../dv/doc/testcases.md)
+* [FPGA integration testbench](../dv/doc/tb_top_fpga.md)
+* [FPGA integration testcases](../dv/doc/testcases_top_fpga.md)

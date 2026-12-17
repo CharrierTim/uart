@@ -19,8 +19,8 @@ Most of the design is built from scratch, but some IPs are taken from the
 
 The verification environment used is [VUnit framework](https://github.com/VUnit/vunit).
 
-The FPGA can be simulated with code coverage using the open-source simulators
-[nvc](https://github.com/nickg/nvc) or [GHDL](https://github.com/ghdl/ghdl) or with closed-source
+The FPGA can be simulated with code coverage using [NVC](https://github.com/nickg/nvc),
+[GHDL](https://github.com/ghdl/ghdl), [JanusHDL](https://que.no/janushdl/), or
 ModelSim/QuestaSim.
 
 Synthesis and implementation are done with Vivado.

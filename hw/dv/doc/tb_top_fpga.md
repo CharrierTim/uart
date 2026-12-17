@@ -1,4 +1,4 @@
-# Testbench description
+# FPGA Integration Testbench
 
 ## Overview
 
@@ -10,13 +10,14 @@ The following figure depicts the Testbench:
 
 ### t_reg
 
-A record type used to define register configurations for the testbench.
+A record type defined in the shared `tb_reg_map_pkg` package and used by both the FPGA
+and Regblock testbenches.
 
-| Property      | Description                                                                                                                                                                                                                                                                                                                           |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Type Name** | `t_reg`                                                                                                                                                                                                                                                                                                                               |
-| **Purpose**   | Register fields with address and default value                                                                                                                                                                                                                                                                                        |
-| **Fields**    | - `name` : `string` - Register name identifier<br>- `addr` : `std_logic_vector(REGBLOCK_MIN_ADDR_WIDTH - 1 downto 0)` - register address<br>- `data` : `std_logic_vector(REGBLOCK_DATA_WIDTH - 1 downto 0)` - 32-bit reset value<br>- `writable_bits_mask` : `std_logic_vector(REGBLOCK_DATA_WIDTH - 1 downto 0)` - writable-bit mask |
+| Property      | Description                                                                                                                                                                                                                                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Type Name** | `t_reg`                                                                                                                                                                                                                                                                                                                                           |
+| **Purpose**   | Register fields with address and default value                                                                                                                                                                                                                                                                                                    |
+| **Fields**    | - `name` : `string` - Register name identifier<br><br>- `addr` : `std_logic_vector(REGBLOCK_MIN_ADDR_WIDTH - 1 downto 0)` - register address<br><br>- `data` : `std_logic_vector(REGBLOCK_DATA_WIDTH - 1 downto 0)` - 32-bit reset value<br><br>- `writable_bits_mask` : `std_logic_vector(REGBLOCK_DATA_WIDTH - 1 downto 0)` - writable-bit mask |
 
 ## Constants
 

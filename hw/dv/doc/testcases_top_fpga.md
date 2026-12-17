@@ -1,4 +1,14 @@
-# Testcase Descriptions
+# FPGA Integration Testcases
+
+## Related IP Testcases
+
+* [Clock and Reset Manager](../../ip/clk_rst_manager/doc/tb_clk_rst_manager.md)
+* [Regblock](../../ip/regblock/doc/tb_regblock.md)
+* [SPI Master](../../ip/spi/doc/tb_spi_master.md)
+* [UART](../../ip/uart/doc/tb_uart.md)
+* [VGA Controller](../../ip/vga/doc/tb_vga_controller.md)
+
+The testcases below cover the FPGA integration bench.
 
 ______________________________________________________________________
 
@@ -211,11 +221,10 @@ verification.
         [`proc_uart_check_read_only`](tb_top_fpga.md#procedure-proc_uart_check_read_only)
     * Check register
         [`C_REG_SPI_TX_CONTROL`](../../ip/regblock/doc/regblock.md#spi_tx_control-register) is in
-        read-write mode by writing `not C_REG_SPI_TX_CONTROL.data` and that written value equals to
-        `0x01FF` using
-        [`proc_uart_check_read_write`](tb_top_fpga.md#procedure-proc_uart_check_read_write)
-    * Pop data from SPI model and check it is equals to `not C_REG_SPI_TX_CONTROL.data[7:0]` with
-        `check_equal`
+        read-write mode using
+        [`proc_uart_check_read_write`](tb_top_fpga.md#procedure-proc_uart_check_read_write).
+        Readback is `0x0000_00FF`: bit 8 starts the transfer and does not stay set.
+    * Pop the byte from the SPI model and check that it is `0xFF`.
 
 1. **Testing SPI output**
 
@@ -230,8 +239,6 @@ verification.
 
 1. **Testing SPI timings**
 
-    * Call [`proc_reset_dut`](tb_top_fpga.md#procedure-proc_reset_dut)
-    * Wait for 100 µs
     * Set `tb_check_spi_timings` to 1
     * Wait for 2 × `C_CLK_PERIOD`
     * Set `tb_check_spi_timings` to 0
@@ -269,8 +276,8 @@ ______________________________________________________________________
 
 ### Description
 
-Tests the bad address counter and alarm generation when the counter exceeds the maximum allowed
-value and verifies the reset generation based on the `bad_address_rst_req_en` configuration.
+Tests the bad address counter and verifies that it can trigger a reset at or above the configured
+limit when `bad_address_rst_req_en` is set.
 
 ### Steps
 
@@ -281,8 +288,11 @@ value and verifies the reset generation based on the `bad_address_rst_req_en` co
 1. Verify that the counter is read-only and the reset configuration register is read-write.
 1. With reset generation disabled, perform invalid accesses and verify that the counter increments
     without resetting the test register. To check it, write `0x1234_ABCD` to
-    [`C_REG_TEST_REGISTER_1`](../../ip/regblock/doc/regblock.md#test_register_1-register) and verify
-    that the value remains unchanged after exceeding the maximum count.
-1. Enable reset generation and verify that exceeding the configured maximum resets the test
-    register.
-1. Repeat the enabled-alarm check with a custom maximum count.
+    [`C_REG_TEST_REGISTER_1`](../../ip/regblock/doc/regblock.md#test_register_1-register) and
+    verify that the value remains unchanged after 25 invalid reads (the default limit plus five).
+1. Enable reset generation with the count already above the default limit. Verify that the
+    test register returns to its reset value.
+1. Reset the DUT and enable reset generation before the invalid accesses. At a limit of 20,
+    issue 19 invalid reads and one invalid write, then verify the test register resets.
+1. Repeat with a custom limit of four: issue three invalid reads and one invalid write,
+    then verify the test register resets.

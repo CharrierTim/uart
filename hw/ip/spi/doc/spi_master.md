@@ -13,7 +13,7 @@ ______________________________________________________________________
 
 | Generic Name     | Type      | Default Value | Description                                    |
 | ---------------- | --------- | ------------- | ---------------------------------------------- |
-| `G_CLK_FREQ_HZ`  | positive  | 0d50_000_000  | Clock frequency in Hz of `internal_clk`        |
+| `G_CLK_FREQ_HZ`  | positive  | 0d50_000_000  | Clock frequency in Hz of `CLK`                 |
 | `G_SPI_FREQ_HZ`  | positive  | 0d500_000     | SPI clock frequency in Hz                      |
 | `G_NB_DATA_BITS` | positive  | 0d8           | Number of data bits within the SPI transaction |
 | `G_CLK_POLARITY` | std_logic | 0b0           | Generated SPI clock polarity                   |
@@ -59,8 +59,8 @@ Clock Phase (CPHA) settings:
 In this mode:
 
 * Clock idles low
-* Data is output on the rising edge of SCLK
-* Input data is sampled on the falling edge of SCLK
+* Data shifts on the falling edge of SCLK; the first bit is driven before the first rising edge
+* Input data is sampled on the rising edge of SCLK
 
 ______________________________________________________________________
 
@@ -71,8 +71,8 @@ ______________________________________________________________________
 In this mode:
 
 * Clock idles low
-* Data is output on the falling edge of SCLK
-* Input data is sampled on the rising edge of SCLK
+* Data shifts on the rising edge of SCLK
+* Input data is sampled on the falling edge of SCLK
 
 ______________________________________________________________________
 
@@ -83,8 +83,8 @@ ______________________________________________________________________
 In this mode:
 
 * Clock idles high
-* Data is output on the falling edge of SCLK
-* Input data is sampled on the rising edge of SCLK
+* Data shifts on the rising edge of SCLK; the first bit is driven before the first falling edge
+* Input data is sampled on the falling edge of SCLK
 
 ______________________________________________________________________
 
@@ -95,15 +95,14 @@ ______________________________________________________________________
 In this mode:
 
 * Clock idles high
-* Data is output on the rising edge of SCLK
-* Input data is sampled on the falling edge of SCLK
+* Data shifts on the falling edge of SCLK
+* Input data is sampled on the rising edge of SCLK
 
 ______________________________________________________________________
 
 !!! note
 
-    "Output" refers to when data is driven onto the MOSI/MISO lines. "Sampled" refers to when data
-    is captured/registered from the input line.
+    The master shifts data onto MOSI and samples data from MISO.
 
 ______________________________________________________________________
 
