@@ -127,8 +127,7 @@ begin
     -- =================================================================================================================
     -- ALARMS GENERATION
     --
-    --  - If more than G_MAX_BAD_ADDRESS_COUNT bad address transactions are detected, and if the reset request is
-    --    enabled, then a reset request is generated.
+    --  - When enabled, request reset if the bad address count reaches or exceeds I_MAX_BAD_ADDRESS_COUNT.
     -- =================================================================================================================
 
     bad_address_rst_req <= '1' when (
